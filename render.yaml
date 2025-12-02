@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: mindn-backend
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mindn-db
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TOOL_BACKEND_URL
+        value: https://api.mindn.ai/tools
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+databases:
+  - name: mindn-db
+    plan: free
+    databaseName: mindn_db
+    user: mindn_user
+
