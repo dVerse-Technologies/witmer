@@ -84,7 +84,13 @@ router.get('/preferences', async (req, res) => {
 router.put('/preferences', async (req, res) => {
   try {
     const userId = req.user.id;
-    const { soundEnabled, proactiveEnabled, emailEnabled, pushEnabled } = req.body;
+    const { 
+      soundEnabled, 
+      proactiveEnabled, 
+      emailEnabled, 
+      pushEnabled,
+      contentNotifications 
+    } = req.body;
 
     // Get current preferences
     const result = await query(
@@ -97,7 +103,13 @@ router.put('/preferences', async (req, res) => {
       soundEnabled: true,
       proactiveEnabled: true,
       emailEnabled: false,
-      pushEnabled: false
+      pushEnabled: false,
+      contentNotifications: {
+        scheduled: true,
+        reminders: true,
+        recommendations: true,
+        assignments: true
+      }
     };
 
     const updatedPrefs = {
@@ -106,7 +118,10 @@ router.put('/preferences', async (req, res) => {
         soundEnabled: soundEnabled !== undefined ? soundEnabled : currentNotifications.soundEnabled,
         proactiveEnabled: proactiveEnabled !== undefined ? proactiveEnabled : currentNotifications.proactiveEnabled,
         emailEnabled: emailEnabled !== undefined ? emailEnabled : currentNotifications.emailEnabled,
-        pushEnabled: pushEnabled !== undefined ? pushEnabled : currentNotifications.pushEnabled
+        pushEnabled: pushEnabled !== undefined ? pushEnabled : currentNotifications.pushEnabled,
+        contentNotifications: contentNotifications !== undefined 
+          ? { ...currentNotifications.contentNotifications, ...contentNotifications }
+          : currentNotifications.contentNotifications
       }
     };
 
@@ -122,6 +137,86 @@ router.put('/preferences', async (req, res) => {
   } catch (error) {
     console.error('Update preferences error:', error);
     res.status(500).json({ error: 'Failed to update preferences' });
+  }
+});
+
+// Get content notifications (scheduled items, recommendations, assignments)
+router.get('/content', async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { type, limit = 20 } = req.query;
+
+    let notifications = [];
+
+    // Get scheduled items notifications
+    if (!type || type === 'scheduled') {
+      const scheduledResult = await query(
+        `SELECT si.*, c.title, c.content_type
+         FROM scheduled_items si
+         LEFT JOIN content c ON si.content_id = c.id
+         WHERE si.user_id = $1 
+         AND si.status = 'scheduled'
+         AND si.scheduled_at > NOW()
+         ORDER BY si.scheduled_at ASC
+         LIMIT $2`,
+        [userId, parseInt(limit)]
+      );
+
+      scheduledResult.rows.forEach(item => {
+        notifications.push({
+          id: `scheduled_${item.id}`,
+          type: 'content_scheduled',
+          message: `Your ${item.content_type} "${item.title}" is scheduled for ${new Date(item.scheduled_at).toLocaleString()}`,
+          data: {
+            scheduled_item_id: item.id,
+            content_id: item.content_id,
+            content_type: item.content_type,
+            scheduled_at: item.scheduled_at
+          },
+          timestamp: item.scheduled_at
+        });
+      });
+    }
+
+    // Get recommendation notifications
+    if (!type || type === 'recommendations') {
+      const recResult = await query(
+        `SELECT cr.*, c.title, c.content_type, c.description
+         FROM content_recommendations cr
+         JOIN content c ON cr.content_id = c.id
+         WHERE cr.user_id = $1
+         AND cr.status = 'pending'
+         ORDER BY cr.suggested_at DESC
+         LIMIT $2`,
+        [userId, parseInt(limit)]
+      );
+
+      recResult.rows.forEach(rec => {
+        notifications.push({
+          id: `recommendation_${rec.id}`,
+          type: 'content_recommended',
+          message: `New ${rec.content_type} recommended: "${rec.title}"`,
+          data: {
+            recommendation_id: rec.id,
+            content_id: rec.content_id,
+            content_type: rec.content_type,
+            relevance_score: rec.relevance_score
+          },
+          timestamp: rec.suggested_at
+        });
+      });
+    }
+
+    // Sort by timestamp
+    notifications.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+    res.json({
+      notifications: notifications.slice(0, parseInt(limit)),
+      count: notifications.length
+    });
+  } catch (error) {
+    console.error('Get content notifications error:', error);
+    res.status(500).json({ error: 'Failed to get content notifications' });
   }
 });
 

@@ -6,6 +6,12 @@ const useWebSocket = (url, token, onMessage) => {
   const reconnectTimeoutRef = useRef(null);
   const reconnectAttempts = useRef(0);
   const maxReconnectAttempts = 5;
+  const onMessageRef = useRef(onMessage);
+  
+  // Update ref when callback changes (without triggering reconnection)
+  useEffect(() => {
+    onMessageRef.current = onMessage;
+  }, [onMessage]);
 
   useEffect(() => {
     if (!token || !url) return;
@@ -40,8 +46,8 @@ const useWebSocket = (url, token, onMessage) => {
         ws.onmessage = (event) => {
           try {
             const data = JSON.parse(event.data);
-            if (onMessage) {
-              onMessage(data);
+            if (onMessageRef.current) {
+              onMessageRef.current(data);
             }
           } catch (error) {
             console.error('Error parsing WebSocket message:', error);
@@ -108,7 +114,7 @@ const useWebSocket = (url, token, onMessage) => {
         wsRef.current.close();
       }
     };
-  }, [url, token, onMessage]);
+  }, [url, token]); // Removed onMessage from dependencies to prevent reconnection loop
 
   return { isConnected, ws: wsRef.current };
 };

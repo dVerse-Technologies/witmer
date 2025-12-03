@@ -17,7 +17,18 @@ router.post('/register', [
       return res.status(400).json({ errors: errors.array() });
     }
 
-    const { email, password } = req.body;
+    const { 
+      email, 
+      password, 
+      role = 'individual', 
+      onboarding_data = {},
+      consent_given = false 
+    } = req.body;
+
+    // Validate role
+    if (!['individual', 'manager', 'enterprise_admin'].includes(role)) {
+      return res.status(400).json({ error: 'Invalid role specified' });
+    }
 
     // Check if user already exists
     const existingUser = await query('SELECT id FROM users WHERE email = $1', [email]);
@@ -25,16 +36,38 @@ router.post('/register', [
       return res.status(400).json({ error: 'User already exists' });
     }
 
+    // Require explicit consent for data collection
+    if (!consent_given) {
+      return res.status(400).json({ 
+        error: 'Explicit consent is required for data collection. Please accept the data collection terms.' 
+      });
+    }
+
     // Hash password
     const passwordHash = await bcrypt.hash(password, 10);
 
-    // Create user
+    // Create user with role and onboarding data
     const result = await query(
-      'INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email, created_at',
-      [email, passwordHash]
+      `INSERT INTO users (email, password_hash, role, onboarding_data) 
+       VALUES ($1, $2, $3, $4) 
+       RETURNING id, email, role, created_at`,
+      [email, passwordHash, role, JSON.stringify(onboarding_data)]
     );
 
     const user = result.rows[0];
+
+    // Record consent for data collection
+    const complianceService = require('../services/complianceService');
+    const ipAddress = req.ip || req.connection.remoteAddress;
+    const userAgent = req.get('user-agent');
+    
+    await complianceService.recordConsent(
+      user.id,
+      'data_collection',
+      'To improve your productivity and wellness through personalized recommendations and support',
+      ipAddress,
+      userAgent
+    );
 
     // Initialize user context memory with fixed mentoring backstory
     // Note: Unlike Kindroid, users cannot customize AI personality - it's a fixed mentor role
@@ -70,12 +103,26 @@ You are not a character or companion - you are a dedicated mentor focused on hel
       token,
       user: {
         id: user.id,
-        email: user.email
+        email: user.email,
+        role: user.role
       }
     });
   } catch (error) {
     console.error('Registration error:', error);
-    res.status(500).json({ error: 'Registration failed' });
+    console.error('Error details:', error.message);
+    console.error('Error stack:', error.stack);
+    
+    // Provide more specific error messages
+    let errorMessage = 'Registration failed';
+    if (error.message && error.message.includes('relation') && error.message.includes('does not exist')) {
+      errorMessage = 'Database tables not set up. Please run database/schema.sql first.';
+    } else if (error.message && error.message.includes('duplicate key')) {
+      errorMessage = 'User already exists with this email';
+    } else if (error.message) {
+      errorMessage = `Registration failed: ${error.message}`;
+    }
+    
+    res.status(500).json({ error: errorMessage });
   }
 });
 
@@ -107,9 +154,13 @@ router.post('/login', [
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    // Generate JWT token
+    // Get user role
+    const userRole = await query('SELECT role FROM users WHERE id = $1', [user.id]);
+    const role = userRole.rows[0]?.role || 'individual';
+
+    // Generate JWT token (include role)
     const token = jwt.sign(
-      { userId: user.id, email: user.email },
+      { userId: user.id, email: user.email, role: role },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
@@ -119,7 +170,8 @@ router.post('/login', [
       token,
       user: {
         id: user.id,
-        email: user.email
+        email: user.email,
+        role: role
       }
     });
   } catch (error) {
@@ -132,11 +184,18 @@ router.post('/login', [
 router.get('/me', require('../middleware/auth').authenticateToken, async (req, res) => {
   try {
     const result = await query(
-      'SELECT id, email, created_at FROM users WHERE id = $1',
+      'SELECT id, email, role, onboarding_data, created_at FROM users WHERE id = $1',
       [req.user.id]
     );
 
-    res.json({ user: result.rows[0] });
+    const user = result.rows[0];
+    if (user.onboarding_data) {
+      user.onboarding_data = typeof user.onboarding_data === 'string' 
+        ? JSON.parse(user.onboarding_data) 
+        : user.onboarding_data;
+    }
+
+    res.json({ user });
   } catch (error) {
     console.error('Get user error:', error);
     res.status(500).json({ error: 'Failed to get user info' });

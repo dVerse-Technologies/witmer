@@ -8,6 +8,16 @@ const openai = new OpenAI({
 // Export openai instance for use in other services
 module.exports.openai = openai;
 
+// Optionally load intent service (if intents are available)
+let intentService = null;
+try {
+  intentService = require('./intentService');
+  console.log('✅ Intent service loaded successfully');
+} catch (error) {
+  console.warn('⚠️  Intent service not available. Intent-based responses will be disabled.');
+  console.warn('   To enable: Run "node scripts/convertIntentsToScript.js" to generate intent data.');
+}
+
 /**
  * Generate AI chat response with Cascaded Memory System (inspired by Kindroid)
  */
@@ -44,6 +54,24 @@ ${contextMemory.chat_summary || 'No previous conversations'}`;
           systemPrompt += `- ${memory}\n`;
         });
       }
+    }
+
+    // Enhance with intent detection if available
+    if (intentService && process.env.USE_INTENTS !== 'false') {
+      // Extract user role from preferences if available
+      let userRole = null;
+      if (contextMemory.preferences) {
+        try {
+          const preferences = typeof contextMemory.preferences === 'string'
+            ? JSON.parse(contextMemory.preferences)
+            : contextMemory.preferences;
+          userRole = preferences.professional_role || preferences.role || null;
+        } catch (e) {
+          // Ignore parsing errors
+        }
+      }
+      // Enhance prompt with intents, role, and conversation history
+      systemPrompt = intentService.enhanceSystemPromptWithIntents(systemPrompt, userMessage, userRole, recentHistory);
     }
 
     systemPrompt += `\n\n=== GUIDELINES ===

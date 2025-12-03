@@ -5,7 +5,7 @@ import NotificationBell from './NotificationBell';
 import './Header.css';
 
 const Header = () => {
-  const { logout, token } = useAuth();
+  const { logout, token, user } = useAuth();
   const location = useLocation();
   const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
 
@@ -27,6 +27,46 @@ const Header = () => {
             >
               Dashboard
             </Link>
+            <Link 
+              to="/recommendations" 
+              className={`nav-link ${location.pathname === '/recommendations' ? 'active' : ''}`}
+            >
+              Recommendations
+            </Link>
+            <Link 
+              to="/favorites" 
+              className={`nav-link ${location.pathname === '/favorites' ? 'active' : ''}`}
+            >
+              Favorites
+            </Link>
+            <Link 
+              to="/calendar" 
+              className={`nav-link ${location.pathname === '/calendar' ? 'active' : ''}`}
+            >
+              Calendar
+            </Link>
+            <Link 
+              to="/library" 
+              className={`nav-link ${location.pathname === '/library' ? 'active' : ''}`}
+            >
+              Library
+            </Link>
+            {(user?.role === 'manager' || user?.role === 'enterprise_admin') && (
+              <Link 
+                to="/manager" 
+                className={`nav-link ${location.pathname === '/manager' ? 'active' : ''}`}
+              >
+                Manager
+              </Link>
+            )}
+            {user?.role === 'enterprise_admin' && (
+              <Link 
+                to="/admin" 
+                className={`nav-link ${location.pathname === '/admin' ? 'active' : ''}`}
+              >
+                Admin
+              </Link>
+            )}
           </nav>
           <NotificationBell apiUrl={apiUrl} token={token} />
           <button className="logout-button" onClick={logout}>

@@ -82,11 +82,14 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const register = async (email, password) => {
+  const register = async (email, password, role = 'individual', onboardingData = {}, consentGiven = false) => {
     try {
       const response = await axios.post(`${apiUrl}/auth/register`, {
         email,
-        password
+        password,
+        role,
+        onboarding_data: onboardingData,
+        consent_given: consentGiven
       });
 
       const { token: newToken, user: userData } = response.data;
@@ -100,9 +103,20 @@ export const AuthProvider = ({ children }) => {
 
       return { success: true };
     } catch (error) {
+      console.error('Registration error:', error);
+      // Provide more detailed error messages
+      let errorMessage = 'Registration failed';
+      if (error.response?.data?.error) {
+        errorMessage = error.response.data.error;
+      } else if (error.response?.data?.errors) {
+        // Handle validation errors
+        errorMessage = error.response.data.errors.map(e => e.msg || e).join(', ');
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
       return {
         success: false,
-        error: error.response?.data?.error || 'Registration failed'
+        error: errorMessage
       };
     }
   };
