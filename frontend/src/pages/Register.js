@@ -7,6 +7,16 @@ const Register = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [role, setRole] = useState('individual');
+  const [onboardingData, setOnboardingData] = useState({
+    age: '',
+    gender: '',
+    education: '',
+    experience: '',
+    role: '',
+    industry: ''
+  });
+  const [consentGiven, setConsentGiven] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
@@ -26,9 +36,14 @@ const Register = () => {
       return;
     }
 
+    if (!consentGiven) {
+      setError('You must consent to data collection to use this platform');
+      return;
+    }
+
     setLoading(true);
 
-    const result = await register(email, password);
+    const result = await register(email, password, role, onboardingData, consentGiven);
 
     if (result.success) {
       navigate('/chat');
@@ -84,6 +99,61 @@ const Register = () => {
               placeholder="••••••••"
               minLength="6"
             />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="role">Account Type</label>
+            <select
+              id="role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              required
+            >
+              <option value="individual">Individual User</option>
+              <option value="manager">Manager</option>
+              <option value="enterprise_admin">Enterprise Admin</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="age">Age (Optional)</label>
+            <input
+              type="number"
+              id="age"
+              value={onboardingData.age}
+              onChange={(e) => setOnboardingData({...onboardingData, age: e.target.value})}
+              placeholder="Your age"
+              min="13"
+              max="120"
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="gender">Gender (Optional)</label>
+            <select
+              id="gender"
+              value={onboardingData.gender}
+              onChange={(e) => setOnboardingData({...onboardingData, gender: e.target.value})}
+            >
+              <option value="">Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>
+              <input
+                type="checkbox"
+                checked={consentGiven}
+                onChange={(e) => setConsentGiven(e.target.checked)}
+                required
+              />
+              <span style={{ marginLeft: '0.5rem' }}>
+                I consent to data collection for personalized recommendations and wellness support
+              </span>
+            </label>
           </div>
 
           <button type="submit" className="auth-button" disabled={loading}>

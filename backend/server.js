@@ -51,6 +51,16 @@ app.use('/api/memory', require('./src/routes/memory')); // Cascaded Memory Syste
 app.use('/api/tools', require('./src/routes/tools'));
 app.use('/api/progress', require('./src/routes/progress'));
 app.use('/api/notifications', require('./src/routes/notifications'));
+app.use('/api/compliance', require('./src/routes/compliance')); // GDPR Compliance
+app.use('/api/favorites', require('./src/routes/favorites')); // Favorites
+app.use('/api/calendar', require('./src/routes/calendar')); // Calendar/Scheduling
+app.use('/api/recommendations', require('./src/routes/recommendations')); // Recommendations
+app.use('/api/content', require('./src/routes/content')); // Content Management
+app.use('/api/audio-chat', require('./src/routes/audioChat')); // Audio Chat
+app.use('/api/assessments', require('./src/routes/assessments')); // Assessments
+app.use('/api/manager', require('./src/routes/manager')); // Manager Routes
+app.use('/api/admin', require('./src/routes/admin')); // Admin Routes
+app.use('/api/audit', require('./src/routes/audit')); // Audit Routes
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

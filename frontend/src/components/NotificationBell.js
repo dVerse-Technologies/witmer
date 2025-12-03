@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useWebSocket from '../hooks/useWebSocket';
 import notificationSound from '../utils/notificationSound';
@@ -34,7 +34,8 @@ const NotificationBell = ({ apiUrl, token }) => {
   };
 
   // Fetch unread notifications
-  const fetchNotifications = async () => {
+  // Use useCallback to keep function reference stable
+  const fetchNotifications = useCallback(async () => {
     try {
       setLoading(true);
       const response = await fetch(`${apiUrl}/notifications/unread`, {
@@ -65,10 +66,11 @@ const NotificationBell = ({ apiUrl, token }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiUrl, token]); // Dependencies: apiUrl and token
 
   // WebSocket connection for real-time updates
-  const handleWebSocketMessage = (data) => {
+  // Use useCallback to prevent recreation on every render, which causes WebSocket reconnection
+  const handleWebSocketMessage = useCallback((data) => {
     if (data.type === 'notification' && data.data) {
       if (data.data.type === 'new_proactive_message') {
         // New proactive message received
@@ -92,7 +94,7 @@ const NotificationBell = ({ apiUrl, token }) => {
         previousCountRef.current = newCount;
       }
     }
-  };
+  }, [fetchNotifications]); // Include fetchNotifications as dependency
 
   // Set up WebSocket connection
   // Convert API URL to WebSocket URL

@@ -6,6 +6,12 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Chat from './pages/Chat';
 import Dashboard from './pages/Dashboard';
+import Recommendations from './components/Recommendations';
+import Favorites from './components/Favorites';
+import Calendar from './components/Calendar';
+import ContentLibrary from './pages/ContentLibrary';
+import ManagerDashboard from './pages/ManagerDashboard';
+import AdminDashboard from './pages/AdminDashboard';
 import './App.css';
 
 // Protected Route Component
@@ -51,6 +57,54 @@ function AppContent() {
               <>
                 <Header />
                 <Dashboard />
+              </>
+            </ProtectedRoute>
+          } />
+          <Route path="/recommendations" element={
+            <ProtectedRoute>
+              <>
+                <Header />
+                <Recommendations />
+              </>
+            </ProtectedRoute>
+          } />
+          <Route path="/favorites" element={
+            <ProtectedRoute>
+              <>
+                <Header />
+                <Favorites />
+              </>
+            </ProtectedRoute>
+          } />
+          <Route path="/calendar" element={
+            <ProtectedRoute>
+              <>
+                <Header />
+                <Calendar />
+              </>
+            </ProtectedRoute>
+          } />
+          <Route path="/library" element={
+            <ProtectedRoute>
+              <>
+                <Header />
+                <ContentLibrary />
+              </>
+            </ProtectedRoute>
+          } />
+          <Route path="/manager" element={
+            <ProtectedRoute>
+              <>
+                <Header />
+                <ManagerDashboard />
+              </>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin" element={
+            <ProtectedRoute>
+              <>
+                <Header />
+                <AdminDashboard />
               </>
             </ProtectedRoute>
           } />

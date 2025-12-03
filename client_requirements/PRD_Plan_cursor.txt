@@ -1,0 +1,500 @@
+# PRD Implementation Timeline Plan
+
+## Current System Status
+
+**Implemented:**
+
+- Phase 0: Discovery & Planning ✓
+- Phase 1: Initial Setup ✓ (Backend/Frontend structure, Database schema, Auth system)
+- Phase 2: Core Chat Framework ✓ (Text chat, Context memory, Mood analysis, Tool suggestions)
+- Phase 3: Partial (Notifications exist, but missing Calendar, Favorites, Programs/Masterclasses, Dynamic Recommendations)
+
+**Not Implemented:**
+
+- Phase 4: Audio Chat
+- Phase 5: Chat-Based Assessments
+- Phase 6: Audio-Based Assessments
+- Phase 7: Manager Flow
+- Phase 8 & 9: Audit Reporting & Enterprise Admin Dashboard
+- Phase 10: Production Deployment (partial)
+
+---
+
+## Phase-by-Phase Implementation Plan
+
+### Phase 1: Initial Setup (MODIFICATIONS NEEDED)
+
+**Current State:** Basic setup exists but needs enhancements
+
+**Modifications Required:**
+
+1. **Database Schema Updates** (`database/schema.sql`)
+
+- Add `role` field to `users` table (individual, manager, enterprise_admin)
+- Add `onboarding_data` JSONB field to `users` table (age, gender, education, experience, role, industry)
+- Add `consent_tracking` table for GDPR compliance
+- Add `data_deletion_requests` table for right to erasure
+- Add `organizations` table for enterprise structure
+- Add `team_members` table for manager-team relationships
+
+2. **User Registration Enhancement** (`backend/src/routes/auth.js`)
+
+- Add onboarding data collection during registration
+- Add explicit consent capture for data collection
+- Add role assignment logic
+
+3. **GDPR Compliance Infrastructure**
+
+- Create `backend/src/services/complianceService.js` for data deletion
+- Add consent management endpoints
+- Implement 48-hour deletion workflow
+
+---
+
+### Phase 2: Core Chat Framework (ENHANCEMENTS NEEDED)
+
+**Current State:** Basic chat exists but needs PRD-aligned enhancements
+
+**Modifications Required:**
+
+1. **Chat Interface Enhancements** (`frontend/src/pages/Chat.js`, `backend/src/routes/chat.js`)
+
+- Add "library" concept UI (content browsing interface)
+- Enhance context awareness (time-of-day adaptation, emotional state detection)
+- Improve error handling with fallback paths
+- Add adaptive responses for neurodiversity support
+
+2. **Content Database Integration**
+
+- Create `content` table (programs, tools, masterclasses)
+- Create `content_tags` table for taxonomy
+- Implement RAG (Retrieval Augmented Generation) for content retrieval
+- Add Knowledge Mapping & Modeling service
+
+3. **Micro-Habits System**
+
+- Add `micro_habits` table
+- Create micro-habit suggestion engine
+- Add quick activity prompts (1-minute recharge, 2-minute exercise)
+
+---
+
+### Phase 3: Recommendations, History, Calendar, Favorites, Notifications (MAJOR ADDITIONS)
+
+**Current State:** Notifications exist, but missing Calendar, Favorites, Programs/Masterclasses
+
+**Additions Required:**
+
+1. **Content Management System**
+
+- Create `programs` table
+- Create `masterclasses` table  
+- Create `content_recommendations` table
+- Implement dynamic AI recommendation engine (`backend/src/services/recommendationService.js`)
+- Add content preview and navigation endpoints
+
+2. **Favorites System**
+
+- Create `favorites` table (user_id, content_type, content_id, created_at)
+- Add favorites API endpoints (`backend/src/routes/favorites.js`)
+- Add favorites UI component (`frontend/src/components/Favorites.js`)
+
+3. **Calendar/Scheduling System**
+
+- Create `scheduled_items` table (assessments, masterclasses, programs)
+- Create `calendar_events` table
+- Implement AI Scheduler component (`backend/src/services/schedulerService.js`)
+- Add calendar integration endpoints (`backend/src/routes/calendar.js`)
+- Add calendar UI component (`frontend/src/components/Calendar.js`)
+- Implement scheduling, reminders, and rescheduling functionality
+
+4. **Enhanced Notifications** (`backend/src/routes/notifications.js`)
+
+- Add notifications for assessments
+- Add notifications for masterclasses/programs
+- Add notification preferences for different content types
+
+5. **Chat History Enhancement** (`backend/src/routes/chat.js`)
+
+- Already exists but ensure it meets PRD requirements
+- Add search/filter capabilities
+
+6. **Mood/Feedback Reporting**
+
+- Enhance existing mood tracking (`chat_messages` table)
+- Add explicit mood reporting endpoint
+- Add feedback collection endpoint
+
+7. **Mobile Responsiveness**
+
+- Review and enhance `frontend/src/pages/Chat.css`
+- Ensure all new components are mobile-responsive
+- Test on mobile devices
+
+---
+
+### Phase 4: Audio Chat (NEW FEATURE)
+
+**Current State:** Not implemented
+
+**Additions Required:**
+
+1. **Backend Audio Processing**
+
+- Create `backend/src/services/audioService.js`
+- Integrate speech-to-text API (e.g., OpenAI Whisper, Google Speech-to-Text)
+- Integrate text-to-speech API (e.g., OpenAI TTS, Google TTS)
+- Add audio chat endpoints (`backend/src/routes/audioChat.js`)
+- Store audio transcripts in `chat_messages` table
+
+2. **Frontend Audio Components**
+
+- Create `frontend/src/components/AudioChat.js`
+- Add audio recording functionality
+- Add audio playback functionality
+- Add live transcript display
+- Add quick switch between text/voice modes
+
+3. **Database Updates**
+
+- Add `audio_url` field to `chat_messages` table (optional)
+- Add `transcript` field to `chat_messages` table
+- Add `interaction_mode` field (text/audio) to `chat_messages` table
+
+4. **Voice Integration Features**
+
+- Seamless chat-voice integration
+- Context awareness for voice interactions
+- Tone matching for empathy
+- Fallback to text if audio fails
+
+5. **Mobile App** (Phase 4 Mobile App)
+
+- Begin mobile app development (React Native or native)
+- Implement audio chat in mobile app
+
+---
+
+### Phase 5: Chat Assessment (NEW FEATURE)
+
+**Current State:** Not implemented
+
+**Additions Required:**
+
+1. **Assessment System**
+
+- Create `assessments` table (id, name, type, description, questions JSONB)
+- Create `assessment_responses` table (user_id, assessment_id, responses JSONB, score, completed_at)
+- Create `assessment_assignments` table (for manager/admin assignments)
+- Create assessment endpoints (`backend/src/routes/assessments.js`)
+- Implement chat-based assessment flow (`backend/src/services/assessmentService.js`)
+
+2. **Chat Assessment UI**
+
+- Create `frontend/src/components/ChatAssessment.js`
+- Integrate assessment flow into chat interface
+- Add assessment completion tracking
+- Add assessment results display
+
+3. **Assessment Types**
+
+- Define assessment templates (need client input on types)
+- Implement question flow logic
+- Add scoring algorithms
+
+4. **Mobile App** (Phase 5 Mobile App)
+
+- Add chat assessments to mobile app
+
+---
+
+### Phase 6: Audio Assessment (NEW FEATURE)
+
+**Current State:** Not implemented
+
+**Additions Required:**
+
+1. **Audio Assessment System**
+
+- Extend `assessments` table with `audio_enabled` flag
+- Extend `assessment_responses` table with `audio_responses` JSONB field
+- Add audio processing for assessment responses
+- Implement audio assessment flow in `assessmentService.js`
+
+2. **Audio Assessment UI**
+
+- Extend `ChatAssessment.js` component for audio mode
+- Add audio recording for assessment responses
+- Add audio playback for assessment questions
+
+3. **Mobile App** (Phase 6 Mobile App)
+
+- Add audio assessments to mobile app
+
+---
+
+### Phase 7: Manager Flow (NEW FEATURE)
+
+**Current State:** Not implemented
+
+**Additions Required:**
+
+1. **Manager Role Infrastructure**
+
+- Update authentication middleware to check manager role
+- Create manager-specific routes (`backend/src/routes/manager.js`)
+
+2. **Team Management**
+
+- Create `teams` table (manager_id, team_name)
+- Create `team_members` table (team_id, user_id, role)
+- Add team member upload functionality (Excel/CSV import)
+- Add team member management endpoints
+
+3. **Module Assignment**
+
+- Create `module_assignments` table (assigner_id, assignee_id, content_type, content_id, assigned_at, due_date)
+- Add assignment endpoints for programs, tools, masterclasses
+- Add assignment UI (`frontend/src/pages/ManagerDashboard.js`)
+
+4. **Team Insights**
+
+- Create aggregated team analytics endpoints
+- Implement anonymized team data aggregation
+- Add team progress visualization
+- Create team insights dashboard (`frontend/src/components/TeamInsights.js`)
+- Track: engagement, progress, assessment completion, attendance
+
+5. **Manager Dashboard**
+
+- Create `frontend/src/pages/ManagerDashboard.js`
+- Display team list, assignments, progress
+- Add team onboarding interface
+
+6. **Persona-Specific Workflows**
+
+- Implement manager persona workflows
+- Add manager-specific AI recommendations
+
+7. **Mobile App** (Phase 7 Mobile App)
+
+- Add manager features to mobile app
+
+---
+
+### Phase 8 & 9: Audit Reporting, Enterprise Admin Dashboard (NEW FEATURE)
+
+**Current State:** Not implemented
+
+**Additions Required:**
+
+1. **Audit System**
+
+- Create `audit_logs` table (user_id, action, resource_type, resource_id, timestamp, metadata JSONB)
+- Create audit logging service (`backend/src/services/auditService.js`)
+- Add audit logging to all critical operations
+- Create audit reporting endpoints (`backend/src/routes/audit.js`)
+
+2. **Enterprise Admin Infrastructure**
+
+- Create enterprise admin routes (`backend/src/routes/admin.js`)
+- Add enterprise admin authentication middleware
+- Create `organizations` table (if not exists)
+- Create `organization_users` table (organization_id, user_id, role, license_status)
+
+3. **License Management**
+
+- Create `licenses` table (organization_id, total_licenses, used_licenses, purchased_date, expiry_date)
+- Add license management endpoints
+- Add license tracking UI
+
+4. **User Management (Admin)**
+
+- Add user invitation system
+- Add user signup tracking
+- Add reminder sending functionality
+- Add bulk user operations
+
+5. **Admin Dashboard**
+
+- Create `frontend/src/pages/AdminDashboard.js`
+- Display metrics:
+- Total users, active users
+- Session duration, frequency
+- Location-wise usage data
+- Assessment completion rates
+- Program/masterclass attendance
+- Add query interface for custom reports
+- Add role-based queries (e.g., sales team usage, engineer duration)
+
+6. **Reporting System**
+
+- Create reporting service (`backend/src/services/reportingService.js`)
+- Add data aggregation endpoints
+- Add caching for performance
+- Create report generation endpoints
+
+7. **Transaction Query System**
+
+- Add query endpoints for various transactions
+- Track induction program assignments
+- Track masterclass notifications
+- Add query builder UI
+
+8. **Mobile App** (Phase 8 & 9 Mobile App)
+
+- Add admin features to mobile app (if needed)
+
+---
+
+### Phase 10: Production Deployment & Release (ENHANCEMENTS)
+
+**Current State:** Partial deployment setup exists
+
+**Enhancements Required:**
+
+1. **Production Infrastructure**
+
+- Review `DEPLOYMENT_GUIDE.md` and enhance
+- Set up Kubernetes/EKS production environment
+- Configure production database
+- Set up monitoring and logging
+
+2. **Documentation**
+
+- Create user manual
+- Create training guides
+- Create admin handbook
+- Update API documentation (`docs/API.md`)
+
+3. **Training Materials**
+
+- Create end-user training sessions
+- Create admin training sessions
+- Create manager training sessions
+
+4. **Mobile App Release**
+
+- Complete mobile app development
+- Deploy to App Store and Google Play
+- Create mobile app documentation
+
+---
+
+## Database Schema Additions Summary
+
+**New Tables Needed:**
+
+1. `organizations` - Enterprise structure
+2. `teams` - Team management
+3. `team_members` - Team-user relationships
+4. `programs` - Program content
+5. `masterclasses` - Masterclass content
+6. `content_recommendations` - AI recommendations
+7. `favorites` - User favorites
+8. `scheduled_items` - Calendar events
+9. `calendar_events` - Calendar management
+10. `assessments` - Assessment definitions
+11. `assessment_responses` - User assessment responses
+12. `assessment_assignments` - Manager/admin assignments
+13. `module_assignments` - Content assignments
+14. `audit_logs` - Audit trail
+15. `licenses` - License management
+16. `consent_tracking` - GDPR consent
+17. `data_deletion_requests` - GDPR deletion requests
+18. `micro_habits` - Micro-habit suggestions
+
+**Table Modifications:**
+
+1. `users` - Add role, onboarding_data
+2. `chat_messages` - Add audio_url, transcript, interaction_mode
+
+---
+
+## Key Files to Create/Modify
+
+### Backend Routes (New)
+
+- `backend/src/routes/favorites.js`
+- `backend/src/routes/calendar.js`
+- `backend/src/routes/audioChat.js`
+- `backend/src/routes/assessments.js`
+- `backend/src/routes/manager.js`
+- `backend/src/routes/admin.js`
+- `backend/src/routes/audit.js`
+
+### Backend Services (New)
+
+- `backend/src/services/recommendationService.js`
+- `backend/src/services/schedulerService.js`
+- `backend/src/services/audioService.js`
+- `backend/src/services/assessmentService.js`
+- `backend/src/services/complianceService.js`
+- `backend/src/services/auditService.js`
+- `backend/src/services/reportingService.js`
+
+### Frontend Components (New)
+
+- `frontend/src/components/Favorites.js`
+- `frontend/src/components/Calendar.js`
+- `frontend/src/components/AudioChat.js`
+- `frontend/src/components/ChatAssessment.js`
+- `frontend/src/components/TeamInsights.js`
+- `frontend/src/pages/ManagerDashboard.js`
+- `frontend/src/pages/AdminDashboard.js`
+
+### Database
+
+- `database/schema.sql` - Major updates needed
+- `database/migrations/` - Create migration files for each phase
+
+---
+
+## Dependencies & Prerequisites
+
+**External APIs/Services Needed:**
+
+- Speech-to-Text API (OpenAI Whisper or Google Speech-to-Text)
+- Text-to-Speech API (OpenAI TTS or Google TTS)
+- Calendar integration APIs (Google Calendar, Outlook) - optional
+- Email service for notifications and reminders
+
+**Content Requirements:**
+
+- Content database with programs, tools, masterclasses
+- Content tagging taxonomy
+- Assessment templates (need client input)
+
+**Design Requirements:**
+
+- Figma clickthrough prototypes for each phase (as mentioned in PRD)
+
+---
+
+## Implementation Priority
+
+**Immediate (Phase 3 Completion):**
+
+1. Content management system (programs, masterclasses)
+2. Favorites system
+3. Calendar/scheduling system
+4. Enhanced recommendations
+
+**Short-term (Phases 4-6):**
+
+1. Audio chat
+2. Chat assessments
+3. Audio assessments
+
+**Medium-term (Phase 7):**
+
+1. Manager flow
+2. Team management
+3. Module assignments
+
+**Long-term (Phases 8-10):**
+
+1. Enterprise admin dashboard
+2. Audit reporting
+3. Production deployment
+4. Mobile app completion
