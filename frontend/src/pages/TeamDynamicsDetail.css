@@ -1,0 +1,302 @@
+.team-dynamics-detail {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.detail-header {
+  margin-bottom: 2rem;
+}
+
+.detail-header h2 {
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.org-name {
+  margin: 0.5rem 0;
+  color: #666;
+  font-size: 1rem;
+}
+
+.back-button {
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+  margin-bottom: 1rem;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background-color: #e0e0e0;
+  color: #1976d2;
+}
+
+.team-overview-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.team-overview-card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.overview-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.overview-label {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.overview-value {
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.insights-section {
+  margin-bottom: 2rem;
+}
+
+.insights-section h3 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.insight-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.insight-card h4 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.insight-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.insight-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.mood-trend-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.mood-trend-card h4 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.mood-trend-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 200px;
+  padding: 1rem 0;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.mood-point {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.mood-bar {
+  width: 100%;
+  background-color: #1976d2;
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: all 0.2s;
+}
+
+.mood-bar:hover {
+  background-color: #1565c0;
+  opacity: 0.9;
+}
+
+.mood-date {
+  font-size: 0.75rem;
+  color: #666;
+  writing-mode: horizontal-tb;
+  text-align: center;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+.dynamics-analysis-section {
+  margin-top: 2rem;
+}
+
+.dynamics-analysis-section h3 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.analysis-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.analysis-date {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.analysis-content {
+  margin-top: 1rem;
+}
+
+.analysis-text {
+  color: #333;
+  line-height: 1.6;
+}
+
+.analysis-text pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  margin: 0;
+}
+
+.analysis-structured {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.analysis-item {
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.analysis-item h5 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.analysis-item p {
+  margin: 0;
+  color: #666;
+  white-space: pre-wrap;
+}
+
+.no-analysis {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+}
+
+.no-analysis p {
+  margin: 0.5rem 0;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.loading,
+.error-message {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+}
+
+.error-message {
+  background-color: #fee;
+  color: #c33;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 968px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-date {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .team-dynamics-detail {
+    padding: 1rem;
+  }
+
+  .mood-trend-chart {
+    height: 150px;
+    gap: 0.25rem;
+  }
+}
+

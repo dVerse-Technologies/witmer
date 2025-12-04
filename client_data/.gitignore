@@ -1,0 +1,9 @@
+# Ignore active data files (client-provided)
+active/
+
+# Ignore archived backups
+archive/
+
+# Keep templates directory tracked
+!templates/
+

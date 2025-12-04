@@ -1,0 +1,46 @@
+[
+  {
+    "tool_id": "TOOL_001",
+    "tool_name": "Gratitude Pulse App",
+    "zone": "Recharge",
+    "type": "Phygital",
+    "description": "10-min shared wins boost dopamine; 75% morale lift in fatigued teams",
+    "physical_location": "Zone A, Station 3",
+    "qr_code": "QR_GRAT_001",
+    "app_link": "/app/recharge/gratitude",
+    "gym_map_location": "map/zones/recharge/station3"
+  },
+  {
+    "tool_id": "TOOL_002",
+    "tool_name": "Idea Flip Cards",
+    "zone": "Creativity",
+    "type": "Physical",
+    "description": "Break patterns via random prompts; 60% more ideas in 15 min",
+    "physical_location": "Zone B, Station 1",
+    "qr_code": "QR_IDEA_002",
+    "app_link": "/app/creativity/flip-cards",
+    "gym_map_location": "map/zones/creativity/station1"
+  },
+  {
+    "tool_id": "TOOL_003",
+    "tool_name": "Flow Sprint Timer",
+    "zone": "Focus",
+    "type": "Digital",
+    "description": "Builds micro-flows + ruthless prioritization; Cut 20 days avg. while maintaining quality",
+    "physical_location": "-",
+    "qr_code": "-",
+    "app_link": "/app/focus/sprint-timer",
+    "gym_map_location": "-"
+  },
+  {
+    "tool_id": "TOOL_004",
+    "tool_name": "Conflict Resolver Module",
+    "zone": "Synergy",
+    "type": "Digital",
+    "description": "Simulates scenarios for empathy; 65% resolution rate in trials",
+    "physical_location": "-",
+    "qr_code": "-",
+    "app_link": "/app/tools/conflict-resolver",
+    "gym_map_location": "-"
+  }
+]

@@ -1,0 +1,902 @@
+{
+  "fewShotExamples": [
+    {
+      "input": "“Targets drained me — help me decompress so I can restart fresh.”",
+      "intent": "stress_decompress"
+    },
+    {
+      "input": "“Too many tickets — my brain is fried — help me reset.”",
+      "intent": "stress_decompress"
+    },
+    {
+      "input": "“Patient load was intense — I need to decompress.”",
+      "intent": "stress_decompress"
+    },
+    {
+      "input": "“Mentally burnt out — help me chill without guilt.”",
+      "intent": "stress_decompress"
+    },
+    {
+      "input": "“I’m still wired after calls — help me unwind.”",
+      "intent": "stress_unwind"
+    },
+    {
+      "input": "“Coding marathon — my mind won’t slow down.”",
+      "intent": "stress_unwind"
+    },
+    {
+      "input": "“Shift was overwhelming — help me unwind emotionally.”",
+      "intent": "stress_unwind"
+    },
+    {
+      "input": "“Can’t switch off — help me unwind my mind.”",
+      "intent": "stress_unwind"
+    },
+    {
+      "input": "“Pressure tightened my body — help me release stress.”",
+      "intent": "stress_release_tension"
+    },
+    {
+      "input": "“My shoulders are stuck in stress mode — help me loosen up.”",
+      "intent": "stress_release_tension"
+    },
+    {
+      "input": "“Nonstop tasks left my body tense — help me reset physically.”",
+      "intent": "stress_release_tension"
+    },
+    {
+      "input": "“I feel stiff and stressed — help me relax my body.”",
+      "intent": "stress_release_tension"
+    },
+    {
+      "input": "“I need to switch from hustle mode — guide a calming scan.”",
+      "intent": "stress_body_scan"
+    },
+    {
+      "input": "“I’ve been staring at a screen too long — help me scan and reset.”",
+      "intent": "stress_body_scan"
+    },
+    {
+      "input": "“I’m carrying too much physical stress — guide me to release it.”",
+      "intent": "stress_body_scan"
+    },
+    {
+      "input": "“Help me relax my whole body — I feel too tense.”",
+      "intent": "stress_body_scan"
+    },
+    {
+      "input": "“Mid-day pressure spike — I need a reset to keep going.”",
+      "intent": "stress_midday_reset"
+    },
+    {
+      "input": "“Mental overload from multitasking — help me reset focus.”",
+      "intent": "stress_midday_reset"
+    },
+    {
+      "input": "“Shift fatigue hit me — help me reset quickly.”",
+      "intent": "stress_midday_reset"
+    },
+    {
+      "input": "“I’m drained — help me reset my energy.”",
+      "intent": "stress_midday_reset"
+    },
+    {
+      "input": "“Lost a deal — frustration lingering — help me release it.”",
+      "intent": "neg_let_go"
+    },
+    {
+      "input": "“Code issues still bothering me — help me let go.”",
+      "intent": "neg_let_go"
+    },
+    {
+      "input": "“Painful case stuck in my mind — help me let go.”",
+      "intent": "neg_let_go"
+    },
+    {
+      "input": "“Someone’s comments hurt — help me release them.”",
+      "intent": "neg_let_go"
+    },
+    {
+      "input": "“I feel not good enough at selling — help me accept myself.”",
+      "intent": "neg_self_acceptance"
+    },
+    {
+      "input": "“Imposter syndrome hits — help me accept where I am.”",
+      "intent": "neg_self_acceptance"
+    },
+    {
+      "input": "“I can’t save everyone — help me accept my limits.”",
+      "intent": "neg_self_acceptance"
+    },
+    {
+      "input": "“I compare myself too much — help me accept me.”",
+      "intent": "neg_self_acceptance"
+    },
+    {
+      "input": "“Client pushback stressed me — help me accept what I can’t control.”",
+      "intent": "neg_accept_situation"
+    },
+    {
+      "input": "“Requirements keep changing — help me accept what is.”",
+      "intent": "neg_accept_situation"
+    },
+    {
+      "input": "“Some outcomes I can’t change — help me peace with that.”",
+      "intent": "neg_accept_situation"
+    },
+    {
+      "input": "“Things not going my way — help me accept reality.”",
+      "intent": "neg_accept_situation"
+    },
+    {
+      "input": "“Customer conflict made me angry — help me respond calmly.”",
+      "intent": "neg_anger"
+    },
+    {
+      "input": "“Blocked by issues — I’m irritated — help me cool off.”",
+      "intent": "neg_anger"
+    },
+    {
+      "input": "“Stressful interactions triggered me — help me calm down.”",
+      "intent": "neg_anger"
+    },
+    {
+      "input": "“I get angry easily — help me regain control.”",
+      "intent": "neg_anger"
+    },
+    {
+      "input": "“Fear of rejection affects me — help me stay confident.”",
+      "intent": "neg_fear"
+    },
+    {
+      "input": "“Fear of breaking things is slowing me — help me move.”",
+      "intent": "neg_fear"
+    },
+    {
+      "input": "“Fear of mistakes keeps me anxious — help me steady myself.”",
+      "intent": "neg_fear"
+    },
+    {
+      "input": "“I fear messing up — help me feel okay trying.”",
+      "intent": "neg_fear"
+    },
+    {
+      "input": "“Lost the deal — I’m doubting myself — help me recover.”",
+      "intent": "neg_rejection"
+    },
+    {
+      "input": "“Feedback shook me — help me bounce back.”",
+      "intent": "neg_rejection"
+    },
+    {
+      "input": "“Criticism affected me — help me handle it better.”",
+      "intent": "neg_rejection"
+    },
+    {
+      "input": "“People ignoring me hurts — help me deal with rejection.”",
+      "intent": "neg_rejection"
+    },
+    {
+      "input": "“Pressure from clients is making me anxious — help me calm down.”",
+      "intent": "anxiety_general"
+    },
+    {
+      "input": "“Deadlines making me anxious — help me steady myself.”",
+      "intent": "anxiety_general"
+    },
+    {
+      "input": "“High-pressure shifts bring anxiety — help me breathe.”",
+      "intent": "anxiety_general"
+    },
+    {
+      "input": "“I feel anxious around peers — help me settle my emotions.”",
+      "intent": "anxiety_general"
+    },
+    {
+      "input": "“I can’t stop thinking about the call — help me stop looping.”",
+      "intent": "anxiety_overthinking"
+    },
+    {
+      "input": "“Overthinking bugs and issues — help me move forward.”",
+      "intent": "anxiety_overthinking"
+    },
+    {
+      "input": "“Concerning cases replay in my head — help me shift focus.”",
+      "intent": "anxiety_overthinking"
+    },
+    {
+      "input": "“Thoughts keep spiraling — help me quiet my mind.”",
+      "intent": "anxiety_overthinking"
+    },
+    {
+      "input": "“New targets scare me — help me adapt.”",
+      "intent": "anxiety_change"
+    },
+    {
+      "input": "“Change in tech stack stresses me — guide me to embrace change.”",
+      "intent": "anxiety_change"
+    },
+    {
+      "input": "“Shift or team changes worry me — help me feel safe in change.”",
+      "intent": "anxiety_change"
+    },
+    {
+      "input": "“New situations stress me — help me handle it better.”",
+      "intent": "anxiety_change"
+    },
+    {
+      "input": "“Pitch nerves rising — help me calm down.”",
+      "intent": "anxiety_public_speaking"
+    },
+    {
+      "input": "“Demo anxiety — help me feel confident presenting.”",
+      "intent": "anxiety_public_speaking"
+    },
+    {
+      "input": "“Team briefing makes me nervous — help me prepare.”",
+      "intent": "anxiety_public_speaking"
+    },
+    {
+      "input": "“Speaking in front gives me anxiety — help me breathe.”",
+      "intent": "anxiety_public_speaking"
+    },
+    {
+      "input": "“Emotions spike in tough calls — help me stabilize fast.”",
+      "intent": "anxiety_intense_emotion"
+    },
+    {
+      "input": "“Too many pressures — help me ground myself.”",
+      "intent": "anxiety_intense_emotion"
+    },
+    {
+      "input": "“High tension at work overwhelms me — help me center.”",
+      "intent": "anxiety_intense_emotion"
+    },
+    {
+      "input": "“Emotions hit hard — help me handle the waves.”",
+      "intent": "anxiety_intense_emotion"
+    },
+    {
+      "input": "My brain is replaying the day — help me sleep.",
+      "intent": "sleep_initiation"
+    },
+    {
+      "input": "I keep thinking about work at night — help me switch off.",
+      "intent": "sleep_initiation"
+    },
+    {
+      "input": "I’m still in work mode after shift — help me rest.",
+      "intent": "sleep_initiation"
+    },
+    {
+      "input": "I can’t shut off my thoughts at night — help me sleep.",
+      "intent": "sleep_initiation"
+    },
+    {
+      "input": "I keep waking thinking about targets — help me sleep through.",
+      "intent": "sleep_maintenance"
+    },
+    {
+      "input": "I wake up thinking of blockers — help me go back to sleep.",
+      "intent": "sleep_maintenance"
+    },
+    {
+      "input": "Night interruptions — help me settle again.",
+      "intent": "sleep_maintenance"
+    },
+    {
+      "input": "I wake up stressed — help me get back to sleep.",
+      "intent": "sleep_maintenance"
+    },
+    {
+      "input": "I wake up tired — need better recovery.",
+      "intent": "sleep_quality_reboot"
+    },
+    {
+      "input": "8 hours but still foggy — help quality improve.",
+      "intent": "sleep_quality_reboot"
+    },
+    {
+      "input": "Body is exhausted even after sleep — help recovery.",
+      "intent": "sleep_quality_reboot"
+    },
+    {
+      "input": "I sleep but wake drained — help me feel rested.",
+      "intent": "sleep_quality_reboot"
+    },
+    {
+      "input": "Energy crashes after calls — help me recharge.",
+      "intent": "energy_midday_crash"
+    },
+    {
+      "input": "Too tired after long debugging — need quick boost.",
+      "intent": "energy_midday_crash"
+    },
+    {
+      "input": "Post-shift dip — help me refuel.",
+      "intent": "energy_midday_crash"
+    },
+    {
+      "input": "I feel drained by afternoon — help me restore energy.",
+      "intent": "energy_midday_crash"
+    },
+    {
+      "input": "Mornings feel heavy — help me activate.",
+      "intent": "energy_start_day"
+    },
+    {
+      "input": "Difficult to get started — help me power on.",
+      "intent": "energy_start_day"
+    },
+    {
+      "input": "Hard to start shift — help me energize.",
+      "intent": "energy_start_day"
+    },
+    {
+      "input": "I feel low energy in morning — help me get going.",
+      "intent": "energy_start_day"
+    },
+    {
+      "input": "I don’t know what I’m feeling — help me label it.",
+      "intent": "emotion_identify"
+    },
+    {
+      "input": "Emotions feel blurry — help me name them.",
+      "intent": "emotion_identify"
+    },
+    {
+      "input": "Hard to separate emotions from stress — help me understand.",
+      "intent": "emotion_identify"
+    },
+    {
+      "input": "Too many feelings — help me figure them out.",
+      "intent": "emotion_identify"
+    },
+    {
+      "input": "Emotions spike during pressure — help me calm.",
+      "intent": "emotion_control_peak"
+    },
+    {
+      "input": "Sudden emotional burst — help me stabilize.",
+      "intent": "emotion_control_peak"
+    },
+    {
+      "input": "High-pressure situations overwhelm — help me center.",
+      "intent": "emotion_control_peak"
+    },
+    {
+      "input": "I go from 0 to 100 — help me handle waves.",
+      "intent": "emotion_control_peak"
+    },
+    {
+      "input": "Brain feels foggy — help me think again.",
+      "intent": "mental_fatigue_clear"
+    },
+    {
+      "input": "Mental buffer full — help me clear head.",
+      "intent": "mental_fatigue_clear"
+    },
+    {
+      "input": "Shift drained me mentally — help me reset.",
+      "intent": "mental_fatigue_clear"
+    },
+    {
+      "input": "My brain feels tired — help me reboot.",
+      "intent": "mental_fatigue_clear"
+    },
+    {
+      "input": "Need a mental break — too drained to think.",
+      "intent": "mental_fatigue_break"
+    },
+    {
+      "input": "Can’t focus anymore — help me pause.",
+      "intent": "mental_fatigue_break"
+    },
+    {
+      "input": "My mind is overloaded — need recovery break.",
+      "intent": "mental_fatigue_break"
+    },
+    {
+      "input": "I’m mentally tired — help me take a mindful pause.",
+      "intent": "mental_fatigue_break"
+    },
+    {
+      "input": "I need sharp focus for a client call — help me switch on.",
+      "intent": "attention_boost_now"
+    },
+    {
+      "input": "Too many distractions — help me focus fast.",
+      "intent": "attention_boost_now"
+    },
+    {
+      "input": "I need attention for critical shift tasks — help me lock in.",
+      "intent": "attention_boost_now"
+    },
+    {
+      "input": "My mind is jumping — help me focus quickly.",
+      "intent": "attention_boost_now"
+    },
+    {
+      "input": "Focus drops mid-work — help me sustain it.",
+      "intent": "attention_stamina"
+    },
+    {
+      "input": "Long coding sessions drain me — help me keep attention.",
+      "intent": "attention_stamina"
+    },
+    {
+      "input": "Can't maintain focus all shift — help me sustain.",
+      "intent": "attention_stamina"
+    },
+    {
+      "input": "Hard to stay on track — help me build focus stamina",
+      "intent": "attention_stamina"
+    },
+    {
+      "input": "Inbox and pings distract me — help me block noise.",
+      "intent": "attention_distraction_control"
+    },
+    {
+      "input": "Too many tabs and alerts — need distraction shield.",
+      "intent": "attention_distraction_control"
+    },
+    {
+      "input": "Noisy environment disrupts my attention — help me zone in.",
+      "intent": "attention_distraction_control"
+    },
+    {
+      "input": "Phone and thoughts distract me — help me block them.",
+      "intent": "attention_distraction_control"
+    },
+    {
+      "input": "Need a fresh angle for a pitch — help me ideate.",
+      "intent": "creative_spark"
+    },
+    {
+      "input": "Stuck on solution — help me think creatively.",
+      "intent": "creative_spark"
+    },
+    {
+      "input": "Need new ways to connect with patients — help me ideate.",
+      "intent": "creative_spark"
+    },
+    {
+      "input": "Brain feels blank — help me spark new ideas.",
+      "intent": "creative_spark"
+    },
+    {
+      "input": "Creativity blocked — help me unblock.",
+      "intent": "creative_block_reset"
+    },
+    {
+      "input": "Staring at screen stuck — help shift thinking.",
+      "intent": "creative_block_reset"
+    },
+    {
+      "input": "Need new approach — feel stuck mentally.",
+      "intent": "creative_block_reset"
+    },
+    {
+      "input": "Creative block — help me get unstuck.",
+      "intent": "creative_block_reset"
+    },
+    {
+      "input": "Need clarity before client objections — help me think sharp.",
+      "intent": "critical_reasoning_clarity"
+    },
+    {
+      "input": "Need logic to debug decisions — help refine thinking.",
+      "intent": "critical_reasoning_clarity"
+    },
+    {
+      "input": "Need clear clinical reasoning — help me think logically.",
+      "intent": "critical_reasoning_clarity"
+    },
+    {
+      "input": "I jump to conclusions — help me think clearly.",
+      "intent": "critical_reasoning_clarity"
+    },
+    {
+      "input": "Need big-picture angle — help widen my thinking.",
+      "intent": "abstract_expand_view"
+    },
+    {
+      "input": "Hard to understand high-level system — help conceptualize.",
+      "intent": "abstract_expand_view"
+    },
+    {
+      "input": "Need broader view of patient outcomes — help expand thinking.",
+      "intent": "abstract_expand_view"
+    },
+    {
+      "input": "Struggle connecting abstract ideas — help me learn it.",
+      "intent": "abstract_expand_view"
+    },
+    {
+      "input": "Help me break a goal into actionable steps.",
+      "intent": "analytical_break_down"
+    },
+    {
+      "input": "Complex problem — need step-by-step breakdown.",
+      "intent": "analytical_break_down"
+    },
+    {
+      "input": "Need structured clinical decisioning — help me break it down.",
+      "intent": "analytical_break_down"
+    },
+    {
+      "input": "Complicated topic — help me simplify.",
+      "intent": "analytical_break_down"
+    },
+    {
+      "input": "Need fast solution for client issue — help me think.",
+      "intent": "problem_solve_now"
+    },
+    {
+      "input": "Debug block — help me reason through.",
+      "intent": "problem_solve_now"
+    },
+    {
+      "input": "Patient problem needs fast thinking — help me solve.",
+      "intent": "problem_solve_now"
+    },
+    {
+      "input": "Stuck on task — help me figure out next step.",
+      "intent": "problem_solve_now"
+    },
+    {
+      "input": "Uncertain targets stress me — help me stay steady.",
+      "intent": "uncertainty_tolerance"
+    },
+    {
+      "input": "Unclear specs make me anxious — help me handle ambiguity.",
+      "intent": "uncertainty_tolerance"
+    },
+    {
+      "input": "Unpredictable cases worry me — help me cope with uncertainty.",
+      "intent": "uncertainty_tolerance"
+    },
+    {
+      "input": "Don’t know what’s coming next — help me be okay with it.",
+      "intent": "uncertainty_tolerance"
+    },
+    {
+      "input": "New quotas stress me — help me handle change.",
+      "intent": "change_readiness"
+    },
+    {
+      "input": "Tech changes overwhelm me — help me adapt.",
+      "intent": "change_readiness"
+    },
+    {
+      "input": "Shift/policy changes worry me — need support.",
+      "intent": "change_readiness"
+    },
+    {
+      "input": "New situations stress me — help me adjust.",
+      "intent": "change_readiness"
+    },
+    {
+      "input": "Lost a deal — need help bouncing back fast.",
+      "intent": "bounce_back_failure"
+    },
+    {
+      "input": "Bug breakages feel like failure — help me reset.",
+      "intent": "bounce_back_failure"
+    },
+    {
+      "input": "A case didn’t go well — help me move forward.",
+      "intent": "bounce_back_failure"
+    },
+    {
+      "input": "I messed up — help me recover confidence.",
+      "intent": "bounce_back_failure"
+    },
+    {
+      "input": "Feedback hit my confidence — help me reframe.",
+      "intent": "criticism_reframe"
+    },
+    {
+      "input": "Code review felt harsh — help me not take it personally.",
+      "intent": "criticism_reframe"
+    },
+    {
+      "input": "Tough feedback impacted me — help me manage feelings.",
+      "intent": "criticism_reframe"
+    },
+    {
+      "input": "Criticism makes me feel bad fast — help me handle it.",
+      "intent": "criticism_reframe"
+    },
+    {
+      "input": "Too many leads — feeling overloaded.",
+      "intent": "workload_overwhelm"
+    },
+    {
+      "input": "Task pile-up — can’t manage everything.",
+      "intent": "workload_overwhelm"
+    },
+    {
+      "input": "Patients/cases stacking up — overwhelmed.",
+      "intent": "workload_overwhelm"
+    },
+    {
+      "input": "Too many tasks at once — help me cope.",
+      "intent": "workload_overwhelm"
+    },
+    {
+      "input": "Deadlines stressing me — help me focus.",
+      "intent": "deadline_control"
+    },
+    {
+      "input": "Timeline tight — need concentration.",
+      "intent": "deadline_control"
+    },
+    {
+      "input": "Time pressure rising — help me stay composed.",
+      "intent": "deadline_control"
+    },
+    {
+      "input": "Deadline panic — help me stay calm.",
+      "intent": "deadline_control"
+    },
+    {
+      "input": "Avoiding outreach — help me start.",
+      "intent": "procrastination_start_now"
+    },
+    {
+      "input": "Avoiding a hard task — need push.",
+      "intent": "procrastination_start_now"
+    },
+    {
+      "input": "Putting off documentation — need spark.",
+      "intent": "procrastination_start_now"
+    },
+    {
+      "input": "I keep delaying — help me take the first step.",
+      "intent": "procrastination_start_now"
+    },
+    {
+      "input": "Can’t decide who to call first.",
+      "intent": "procrastination_decide"
+    },
+    {
+      "input": "Don’t know which ticket to start.",
+      "intent": "procrastination_decide"
+    },
+    {
+      "input": "Many tasks → can’t pick one.",
+      "intent": "procrastination_decide"
+    },
+    {
+      "input": "Decision is overwhelming — stuck.",
+      "intent": "procrastination_decide"
+    },
+    {
+      "input": "I feel everything must be perfect before I send it.",
+      "intent": "perfectionism_release"
+    },
+    {
+      "input": "I keep polishing code endlessly — help me move on.",
+      "intent": "perfectionism_release"
+    },
+    {
+      "input": "Fear of small mistakes stresses me — help me balance.",
+      "intent": "perfectionism_release"
+    },
+    {
+      "input": "If it’s not perfect, I avoid starting — help me relax standards.",
+      "intent": "perfectionism_release"
+    },
+    {
+      "input": "One mistake ruins my confidence.",
+      "intent": "perfectionism_feedback_resilience"
+    },
+    {
+      "input": "Bug reviews overwhelm me — I feel judged.",
+      "intent": "perfectionism_feedback_resilience"
+    },
+    {
+      "input": "Small errors haunt me — help me move on.",
+      "intent": "perfectionism_feedback_resilience"
+    },
+    {
+      "input": "Criticism makes me feel like a failure instantly.",
+      "intent": "perfectionism_feedback_resilience"
+    },
+    {
+      "input": "I react too fast in calls — help me pause.",
+      "intent": "impulse_control_pause"
+    },
+    {
+      "input": "I rush decisions and break things — help me slow down.",
+      "intent": "impulse_control_pause"
+    },
+    {
+      "input": "Quick reactions cause conflict — help me control impulses.",
+      "intent": "impulse_control_pause"
+    },
+    {
+      "input": "I respond without thinking — help me pause first.",
+      "intent": "impulse_control_pause"
+    },
+    {
+      "input": "I jump fast to close — help me think clearly first.",
+      "intent": "impulse_urgency_reframe"
+    },
+    {
+      "input": "I rush delivery — causes rework — help me slow.",
+      "intent": "impulse_urgency_reframe"
+    },
+    {
+      "input": "Acting too fast risks care — help me find balance.",
+      "intent": "impulse_urgency_reframe"
+    },
+    {
+      "input": "My emotions decide for me — help me step back.",
+      "intent": "impulse_urgency_reframe"
+    },
+    {
+      "input": "Calls triggered me — I need to cool off calmly.",
+      "intent": "anger_diffuse_now"
+    },
+    {
+      "input": "Blockers made me angry — help me stay in control.",
+      "intent": "anger_diffuse_now"
+    },
+    {
+      "input": "Stressful interactions upset me — help me cool down.",
+      "intent": "anger_diffuse_now"
+    },
+    {
+      "input": "I explode quickly — help me stop reacting instantly.",
+      "intent": "anger_diffuse_now"
+    },
+    {
+      "input": "Angry because effort wasted — help me channel it.",
+      "intent": "anger_values_alignment"
+    },
+    {
+      "input": "Anger at blockers — help me convert it to progress.",
+      "intent": "anger_values_alignment"
+    },
+    {
+      "input": "Strong emotions during tough cases — help me align to care.",
+      "intent": "anger_values_alignment"
+    },
+    {
+      "input": "Anger pushes me to quit — help me use it productively.",
+      "intent": "anger_values_alignment"
+    },
+    {
+      "input": "Can’t start outreach — help me jump in fast.",
+      "intent": "adhd_start_task"
+    },
+    {
+      "input": "Hard to start coding — help me break the block.",
+      "intent": "adhd_start_task"
+    },
+    {
+      "input": "Starting paperwork is tough — help me begin.",
+      "intent": "adhd_start_task"
+    },
+    {
+      "input": "I freeze before starting tasks — help me start.",
+      "intent": "adhd_start_task"
+    },
+    {
+      "input": "Drifted into apps — help me reset focus.",
+      "intent": "adhd_distract_recovery"
+    },
+    {
+      "input": "Lost focus — help me come back fast.",
+      "intent": "adhd_distract_recovery"
+    },
+    {
+      "input": "Many pull-away triggers — help me recover attention.",
+      "intent": "adhd_distract_recovery"
+    },
+    {
+      "input": "I keep bouncing off tasks — help me refocus.",
+      "intent": "adhd_distract_recovery"
+    },
+    {
+      "input": "No motivation to push — help me activate.",
+      "intent": "mood_low_activation"
+    },
+    {
+      "input": "Feel blah — help me get moving.",
+      "intent": "mood_low_activation"
+    },
+    {
+      "input": "Emotionally drained — help me mobilize.",
+      "intent": "mood_low_activation"
+    },
+    {
+      "input": "Feel low energy — help me get back up.",
+      "intent": "mood_low_activation"
+    },
+    {
+      "input": "Mood swings after tough calls.",
+      "intent": "mood_emotional_balance"
+    },
+    {
+      "input": "Up/down emotions during tight sprints.",
+      "intent": "mood_emotional_balance"
+    },
+    {
+      "input": "Emotional highs and lows at work.",
+      "intent": "mood_emotional_balance"
+    },
+    {
+      "input": "Mood flips quickly — help me stabilize.",
+      "intent": "mood_emotional_balance"
+    },
+    {
+      "input": "I’m mentally exhausted by pressure.",
+      "intent": "burnout_detect_support"
+    },
+    {
+      "input": "Feel drained daily — can’t focus.",
+      "intent": "burnout_detect_support"
+    },
+    {
+      "input": "Exhausted by caring for others.",
+      "intent": "burnout_detect_support"
+    },
+    {
+      "input": "Constant tiredness — help me recover.",
+      "intent": "burnout_detect_support"
+    },
+    {
+      "input": "Need energy back before next push.",
+      "intent": "burnout_restore_energy"
+    },
+    {
+      "input": "Long hours fried my mind — help me reboot.",
+      "intent": "burnout_restore_energy"
+    },
+    {
+      "input": "Emotional fatigue — need renewal.",
+      "intent": "burnout_restore_energy"
+    },
+    {
+      "input": "Feel empty — help me refill energy.",
+      "intent": "burnout_restore_energy"
+    },
+    {
+      "input": "Feel tense in networking — help me relax and connect.",
+      "intent": "social_confidence"
+    },
+    {
+      "input": "Talking in group standups stresses me.",
+      "intent": "social_confidence"
+    },
+    {
+      "input": "Team interactions make me anxious.",
+      "intent": "social_confidence"
+    },
+    {
+      "input": "Social situations drain me — help me feel okay.",
+      "intent": "social_confidence"
+    },
+    {
+      "input": "Afraid of sounding wrong on calls.",
+      "intent": "social_judgment_fear"
+    },
+    {
+      "input": "Fear showing ignorance in meetings.",
+      "intent": "social_judgment_fear"
+    },
+    {
+      "input": "Worry others judge skills or care.",
+      "intent": "social_judgment_fear"
+    },
+    {
+      "input": "Constant worry how others see me.",
+      "intent": "social_judgment_fear"
+    }
+  ],
+  "intentExamples": [],
+  "systemPrompt": "=== INTENT AND RESPONSE GUIDELINES ===\n\nYou are Mindn, a professional AI mental health and productivity mentor.\n\nBelow are predefined intents and example user queries. Use these to understand user intent and respond appropriately:\n\n\n--- Intent: stress_decompress ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Targets drained me — help me decompress so I can restart fresh.”\"\n  2. \"“Too many tickets — my brain is fried — help me reset.”\"\n  3. \"“Patient load was intense — I need to decompress.”\"\n  4. \"“Mentally burnt out — help me chill without guilt.”\"\n\n--- Intent: stress_unwind ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“I’m still wired after calls — help me unwind.”\"\n  2. \"“Coding marathon — my mind won’t slow down.”\"\n  3. \"“Shift was overwhelming — help me unwind emotionally.”\"\n  4. \"“Can’t switch off — help me unwind my mind.”\"\n\n--- Intent: stress_release_tension ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Pressure tightened my body — help me release stress.”\"\n  2. \"“My shoulders are stuck in stress mode — help me loosen up.”\"\n  3. \"“Nonstop tasks left my body tense — help me reset physically.”\"\n  4. \"“I feel stiff and stressed — help me relax my body.”\"\n\n--- Intent: stress_body_scan ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“I need to switch from hustle mode — guide a calming scan.”\"\n  2. \"“I’ve been staring at a screen too long — help me scan and reset.”\"\n  3. \"“I’m carrying too much physical stress — guide me to release it.”\"\n  4. \"“Help me relax my whole body — I feel too tense.”\"\n\n--- Intent: stress_midday_reset ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Mid-day pressure spike — I need a reset to keep going.”\"\n  2. \"“Mental overload from multitasking — help me reset focus.”\"\n  3. \"“Shift fatigue hit me — help me reset quickly.”\"\n  4. \"“I’m drained — help me reset my energy.”\"\n\n--- Intent: neg_let_go ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Lost a deal — frustration lingering — help me release it.”\"\n  2. \"“Code issues still bothering me — help me let go.”\"\n  3. \"“Painful case stuck in my mind — help me let go.”\"\n  4. \"“Someone’s comments hurt — help me release them.”\"\n\n--- Intent: neg_self_acceptance ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“I feel not good enough at selling — help me accept myself.”\"\n  2. \"“Imposter syndrome hits — help me accept where I am.”\"\n  3. \"“I can’t save everyone — help me accept my limits.”\"\n  4. \"“I compare myself too much — help me accept me.”\"\n\n--- Intent: neg_accept_situation ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Client pushback stressed me — help me accept what I can’t control.”\"\n  2. \"“Requirements keep changing — help me accept what is.”\"\n  3. \"“Some outcomes I can’t change — help me peace with that.”\"\n  4. \"“Things not going my way — help me accept reality.”\"\n\n--- Intent: neg_anger ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Customer conflict made me angry — help me respond calmly.”\"\n  2. \"“Blocked by issues — I’m irritated — help me cool off.”\"\n  3. \"“Stressful interactions triggered me — help me calm down.”\"\n  4. \"“I get angry easily — help me regain control.”\"\n\n--- Intent: neg_fear ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Fear of rejection affects me — help me stay confident.”\"\n  2. \"“Fear of breaking things is slowing me — help me move.”\"\n  3. \"“Fear of mistakes keeps me anxious — help me steady myself.”\"\n  4. \"“I fear messing up — help me feel okay trying.”\"\n\n--- Intent: neg_rejection ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Lost the deal — I’m doubting myself — help me recover.”\"\n  2. \"“Feedback shook me — help me bounce back.”\"\n  3. \"“Criticism affected me — help me handle it better.”\"\n  4. \"“People ignoring me hurts — help me deal with rejection.”\"\n\n--- Intent: anxiety_general ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Pressure from clients is making me anxious — help me calm down.”\"\n  2. \"“Deadlines making me anxious — help me steady myself.”\"\n  3. \"“High-pressure shifts bring anxiety — help me breathe.”\"\n  4. \"“I feel anxious around peers — help me settle my emotions.”\"\n\n--- Intent: anxiety_overthinking ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“I can’t stop thinking about the call — help me stop looping.”\"\n  2. \"“Overthinking bugs and issues — help me move forward.”\"\n  3. \"“Concerning cases replay in my head — help me shift focus.”\"\n  4. \"“Thoughts keep spiraling — help me quiet my mind.”\"\n\n--- Intent: anxiety_change ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“New targets scare me — help me adapt.”\"\n  2. \"“Change in tech stack stresses me — guide me to embrace change.”\"\n  3. \"“Shift or team changes worry me — help me feel safe in change.”\"\n  4. \"“New situations stress me — help me handle it better.”\"\n\n--- Intent: anxiety_public_speaking ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Pitch nerves rising — help me calm down.”\"\n  2. \"“Demo anxiety — help me feel confident presenting.”\"\n  3. \"“Team briefing makes me nervous — help me prepare.”\"\n  4. \"“Speaking in front gives me anxiety — help me breathe.”\"\n\n--- Intent: anxiety_intense_emotion ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"“Emotions spike in tough calls — help me stabilize fast.”\"\n  2. \"“Too many pressures — help me ground myself.”\"\n  3. \"“High tension at work overwhelms me — help me center.”\"\n  4. \"“Emotions hit hard — help me handle the waves.”\"\n\n--- Intent: sleep_initiation ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"My brain is replaying the day — help me sleep.\"\n  2. \"I keep thinking about work at night — help me switch off.\"\n  3. \"I’m still in work mode after shift — help me rest.\"\n  4. \"I can’t shut off my thoughts at night — help me sleep.\"\n\n--- Intent: sleep_maintenance ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I keep waking thinking about targets — help me sleep through.\"\n  2. \"I wake up thinking of blockers — help me go back to sleep.\"\n  3. \"Night interruptions — help me settle again.\"\n  4. \"I wake up stressed — help me get back to sleep.\"\n\n--- Intent: sleep_quality_reboot ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I wake up tired — need better recovery.\"\n  2. \"8 hours but still foggy — help quality improve.\"\n  3. \"Body is exhausted even after sleep — help recovery.\"\n  4. \"I sleep but wake drained — help me feel rested.\"\n\n--- Intent: energy_midday_crash ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Energy crashes after calls — help me recharge.\"\n  2. \"Too tired after long debugging — need quick boost.\"\n  3. \"Post-shift dip — help me refuel.\"\n  4. \"I feel drained by afternoon — help me restore energy.\"\n\n--- Intent: energy_start_day ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Mornings feel heavy — help me activate.\"\n  2. \"Difficult to get started — help me power on.\"\n  3. \"Hard to start shift — help me energize.\"\n  4. \"I feel low energy in morning — help me get going.\"\n\n--- Intent: emotion_identify ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I don’t know what I’m feeling — help me label it.\"\n  2. \"Emotions feel blurry — help me name them.\"\n  3. \"Hard to separate emotions from stress — help me understand.\"\n  4. \"Too many feelings — help me figure them out.\"\n\n--- Intent: emotion_control_peak ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Emotions spike during pressure — help me calm.\"\n  2. \"Sudden emotional burst — help me stabilize.\"\n  3. \"High-pressure situations overwhelm — help me center.\"\n  4. \"I go from 0 to 100 — help me handle waves.\"\n\n--- Intent: mental_fatigue_clear ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Brain feels foggy — help me think again.\"\n  2. \"Mental buffer full — help me clear head.\"\n  3. \"Shift drained me mentally — help me reset.\"\n  4. \"My brain feels tired — help me reboot.\"\n\n--- Intent: mental_fatigue_break ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Need a mental break — too drained to think.\"\n  2. \"Can’t focus anymore — help me pause.\"\n  3. \"My mind is overloaded — need recovery break.\"\n  4. \"I’m mentally tired — help me take a mindful pause.\"\n\n--- Intent: attention_boost_now ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I need sharp focus for a client call — help me switch on.\"\n  2. \"Too many distractions — help me focus fast.\"\n  3. \"I need attention for critical shift tasks — help me lock in.\"\n  4. \"My mind is jumping — help me focus quickly.\"\n\n--- Intent: attention_stamina ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Focus drops mid-work — help me sustain it.\"\n  2. \"Long coding sessions drain me — help me keep attention.\"\n  3. \"Can't maintain focus all shift — help me sustain.\"\n  4. \"Hard to stay on track — help me build focus stamina\"\n\n--- Intent: attention_distraction_control ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Inbox and pings distract me — help me block noise.\"\n  2. \"Too many tabs and alerts — need distraction shield.\"\n  3. \"Noisy environment disrupts my attention — help me zone in.\"\n  4. \"Phone and thoughts distract me — help me block them.\"\n\n--- Intent: creative_spark ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Need a fresh angle for a pitch — help me ideate.\"\n  2. \"Stuck on solution — help me think creatively.\"\n  3. \"Need new ways to connect with patients — help me ideate.\"\n  4. \"Brain feels blank — help me spark new ideas.\"\n\n--- Intent: creative_block_reset ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Creativity blocked — help me unblock.\"\n  2. \"Staring at screen stuck — help shift thinking.\"\n  3. \"Need new approach — feel stuck mentally.\"\n  4. \"Creative block — help me get unstuck.\"\n\n--- Intent: critical_reasoning_clarity ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Need clarity before client objections — help me think sharp.\"\n  2. \"Need logic to debug decisions — help refine thinking.\"\n  3. \"Need clear clinical reasoning — help me think logically.\"\n  4. \"I jump to conclusions — help me think clearly.\"\n\n--- Intent: abstract_expand_view ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Need big-picture angle — help widen my thinking.\"\n  2. \"Hard to understand high-level system — help conceptualize.\"\n  3. \"Need broader view of patient outcomes — help expand thinking.\"\n  4. \"Struggle connecting abstract ideas — help me learn it.\"\n\n--- Intent: analytical_break_down ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Help me break a goal into actionable steps.\"\n  2. \"Complex problem — need step-by-step breakdown.\"\n  3. \"Need structured clinical decisioning — help me break it down.\"\n  4. \"Complicated topic — help me simplify.\"\n\n--- Intent: problem_solve_now ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Need fast solution for client issue — help me think.\"\n  2. \"Debug block — help me reason through.\"\n  3. \"Patient problem needs fast thinking — help me solve.\"\n  4. \"Stuck on task — help me figure out next step.\"\n\n--- Intent: uncertainty_tolerance ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Uncertain targets stress me — help me stay steady.\"\n  2. \"Unclear specs make me anxious — help me handle ambiguity.\"\n  3. \"Unpredictable cases worry me — help me cope with uncertainty.\"\n  4. \"Don’t know what’s coming next — help me be okay with it.\"\n\n--- Intent: change_readiness ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"New quotas stress me — help me handle change.\"\n  2. \"Tech changes overwhelm me — help me adapt.\"\n  3. \"Shift/policy changes worry me — need support.\"\n  4. \"New situations stress me — help me adjust.\"\n\n--- Intent: bounce_back_failure ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Lost a deal — need help bouncing back fast.\"\n  2. \"Bug breakages feel like failure — help me reset.\"\n  3. \"A case didn’t go well — help me move forward.\"\n  4. \"I messed up — help me recover confidence.\"\n\n--- Intent: criticism_reframe ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Feedback hit my confidence — help me reframe.\"\n  2. \"Code review felt harsh — help me not take it personally.\"\n  3. \"Tough feedback impacted me — help me manage feelings.\"\n  4. \"Criticism makes me feel bad fast — help me handle it.\"\n\n--- Intent: workload_overwhelm ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Too many leads — feeling overloaded.\"\n  2. \"Task pile-up — can’t manage everything.\"\n  3. \"Patients/cases stacking up — overwhelmed.\"\n  4. \"Too many tasks at once — help me cope.\"\n\n--- Intent: deadline_control ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Deadlines stressing me — help me focus.\"\n  2. \"Timeline tight — need concentration.\"\n  3. \"Time pressure rising — help me stay composed.\"\n  4. \"Deadline panic — help me stay calm.\"\n\n--- Intent: procrastination_start_now ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Avoiding outreach — help me start.\"\n  2. \"Avoiding a hard task — need push.\"\n  3. \"Putting off documentation — need spark.\"\n  4. \"I keep delaying — help me take the first step.\"\n\n--- Intent: procrastination_decide ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Can’t decide who to call first.\"\n  2. \"Don’t know which ticket to start.\"\n  3. \"Many tasks → can’t pick one.\"\n  4. \"Decision is overwhelming — stuck.\"\n\n--- Intent: perfectionism_release ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I feel everything must be perfect before I send it.\"\n  2. \"I keep polishing code endlessly — help me move on.\"\n  3. \"Fear of small mistakes stresses me — help me balance.\"\n  4. \"If it’s not perfect, I avoid starting — help me relax standards.\"\n\n--- Intent: perfectionism_feedback_resilience ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"One mistake ruins my confidence.\"\n  2. \"Bug reviews overwhelm me — I feel judged.\"\n  3. \"Small errors haunt me — help me move on.\"\n  4. \"Criticism makes me feel like a failure instantly.\"\n\n--- Intent: impulse_control_pause ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I react too fast in calls — help me pause.\"\n  2. \"I rush decisions and break things — help me slow down.\"\n  3. \"Quick reactions cause conflict — help me control impulses.\"\n  4. \"I respond without thinking — help me pause first.\"\n\n--- Intent: impulse_urgency_reframe ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I jump fast to close — help me think clearly first.\"\n  2. \"I rush delivery — causes rework — help me slow.\"\n  3. \"Acting too fast risks care — help me find balance.\"\n  4. \"My emotions decide for me — help me step back.\"\n\n--- Intent: anger_diffuse_now ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Calls triggered me — I need to cool off calmly.\"\n  2. \"Blockers made me angry — help me stay in control.\"\n  3. \"Stressful interactions upset me — help me cool down.\"\n  4. \"I explode quickly — help me stop reacting instantly.\"\n\n--- Intent: anger_values_alignment ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Angry because effort wasted — help me channel it.\"\n  2. \"Anger at blockers — help me convert it to progress.\"\n  3. \"Strong emotions during tough cases — help me align to care.\"\n  4. \"Anger pushes me to quit — help me use it productively.\"\n\n--- Intent: adhd_start_task ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Can’t start outreach — help me jump in fast.\"\n  2. \"Hard to start coding — help me break the block.\"\n  3. \"Starting paperwork is tough — help me begin.\"\n  4. \"I freeze before starting tasks — help me start.\"\n\n--- Intent: adhd_distract_recovery ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Drifted into apps — help me reset focus.\"\n  2. \"Lost focus — help me come back fast.\"\n  3. \"Many pull-away triggers — help me recover attention.\"\n  4. \"I keep bouncing off tasks — help me refocus.\"\n\n--- Intent: mood_low_activation ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"No motivation to push — help me activate.\"\n  2. \"Feel blah — help me get moving.\"\n  3. \"Emotionally drained — help me mobilize.\"\n  4. \"Feel low energy — help me get back up.\"\n\n--- Intent: mood_emotional_balance ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Mood swings after tough calls.\"\n  2. \"Up/down emotions during tight sprints.\"\n  3. \"Emotional highs and lows at work.\"\n  4. \"Mood flips quickly — help me stabilize.\"\n\n--- Intent: burnout_detect_support ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"I’m mentally exhausted by pressure.\"\n  2. \"Feel drained daily — can’t focus.\"\n  3. \"Exhausted by caring for others.\"\n  4. \"Constant tiredness — help me recover.\"\n\n--- Intent: burnout_restore_energy ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Need energy back before next push.\"\n  2. \"Long hours fried my mind — help me reboot.\"\n  3. \"Emotional fatigue — need renewal.\"\n  4. \"Feel empty — help me refill energy.\"\n\n--- Intent: social_confidence ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Feel tense in networking — help me relax and connect.\"\n  2. \"Talking in group standups stresses me.\"\n  3. \"Team interactions make me anxious.\"\n  4. \"Social situations drain me — help me feel okay.\"\n\n--- Intent: social_judgment_fear ---\nRelevant Roles: SALES, DEV, HC, GZ\nExample User Queries:\n  1. \"Afraid of sounding wrong on calls.\"\n  2. \"Fear showing ignorance in meetings.\"\n  3. \"Worry others judge skills or care.\"\n  4. \"Constant worry how others see me.\"\n\n\n=== RESPONSE COMPONENTS ===\nUse these response components as building blocks for your responses:\n- SLEEP — Response Packs\n- sleep_initiation — Fall asleep support\n- Empathy: “Your mind is still working — we’ll guide it into rest mode.”\n- Micro-action: 4–7 breathing + soften eyes\n- Tool: Sleep → Fall Asleep Faster\n- Format: Calming audio\n- Duration: 7–10 min\n- Follow-up: “Did thoughts slow down even a little?”\n- Safety: Insomnia >2 weeks\n- sleep_maintenance — Staying asleep\n\n\n=== IMPORTANT NOTES ===\n- Use these intents as guidelines to understand user needs, not strict rules\n- Adapt responses to the user's specific context, role, and emotional state\n- Maintain empathy and personalization\n- Reference relevant memories and conversation history\n- Combine response components naturally to create personalized responses\n"
+}

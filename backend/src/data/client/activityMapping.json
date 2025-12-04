@@ -1,0 +1,50 @@
+{
+  "Deadline Stress": [
+    {
+      "zone": "Focus",
+      "activity_name": "Flow Sprint Timer",
+      "activity_id": "ACT_001",
+      "duration_min": 25,
+      "difficulty": "Medium",
+      "phygital_type": "Phygital",
+      "qr_code": "QR_001",
+      "app_link": "/app/tools/flow-timer"
+    }
+  ],
+  "Creative Block": [
+    {
+      "zone": "Creativity",
+      "activity_name": "Idea Flip Cards",
+      "activity_id": "ACT_002",
+      "duration_min": 15,
+      "difficulty": "Low",
+      "phygital_type": "Physical",
+      "qr_code": "QR_002",
+      "app_link": "/app/tools/idea-cards"
+    }
+  ],
+  "Team Conflict": [
+    {
+      "zone": "Synergy",
+      "activity_name": "Conflict Resolver Module",
+      "activity_id": "ACT_003",
+      "duration_min": 30,
+      "difficulty": "Medium",
+      "phygital_type": "Digital",
+      "qr_code": "-",
+      "app_link": "/app/tools/conflict-resolver"
+    }
+  ],
+  "Low Morale": [
+    {
+      "zone": "Recharge",
+      "activity_name": "Gratitude Pulse App",
+      "activity_id": "ACT_004",
+      "duration_min": 10,
+      "difficulty": "Low",
+      "phygital_type": "Phygital",
+      "qr_code": "QR_003",
+      "app_link": "/app/recharge/gratitude"
+    }
+  ]
+}

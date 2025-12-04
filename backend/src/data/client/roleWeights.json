@@ -1,0 +1,26 @@
+{
+  "SALES": {
+    "stress_weight": 8.5,
+    "priority_weight": 9,
+    "activity_frequency_multiplier": 1.2,
+    "notes": "High-pressure role with frequent deadlines"
+  },
+  "HR": {
+    "stress_weight": 5,
+    "priority_weight": 6,
+    "activity_frequency_multiplier": 0.9,
+    "notes": "Lower stress, moderate priority"
+  },
+  "ENGINEERING": {
+    "stress_weight": 7,
+    "priority_weight": 8,
+    "activity_frequency_multiplier": 1.1,
+    "notes": "Technical role with project deadlines"
+  },
+  "MANAGER": {
+    "stress_weight": 7.5,
+    "priority_weight": 8.5,
+    "activity_frequency_multiplier": 1.15,
+    "notes": "Leadership role with team responsibilities"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Sales Deadline Pressure": {
+    "intent_category": "deadline_stress",
+    "empathy": "That deadline sounds intense—it's common in high-stakes roles like yours. Let's unpack it together.",
+    "micro_action": "Take a 2-min breathing break",
+    "tool": "Flow Sprint Timer",
+    "format": "Digital",
+    "duration": "5 min",
+    "follow_up": "How did the break help?",
+    "safety": "-"
+  },
+  "Team Misalignment": {
+    "intent_category": "team_conflict",
+    "empathy": "Team friction is common under pressure. Let's address this systematically.",
+    "micro_action": "Schedule a 15-min sync",
+    "tool": "Conflict Resolver Module",
+    "format": "Phygital",
+    "duration": "15 min",
+    "follow_up": "Did the sync clarify things?",
+    "safety": "-"
+  },
+  "Creative Drought": {
+    "intent_category": "creative_block",
+    "empathy": "Creative blocks happen to everyone. Let's break through this together.",
+    "micro_action": "Try a 5-min idea generation exercise",
+    "tool": "Idea Flip Cards",
+    "format": "Physical",
+    "duration": "5 min",
+    "follow_up": "Did you generate any new ideas?",
+    "safety": "-"
+  }
+}

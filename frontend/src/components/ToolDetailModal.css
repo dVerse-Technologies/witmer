@@ -1,0 +1,205 @@
+.tool-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tool-modal-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.tool-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #f0f0f0;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: background 0.2s;
+  z-index: 10;
+}
+
+.tool-modal-close:hover {
+  background: #e0e0e0;
+}
+
+.tool-modal-header {
+  padding: 24px;
+  border-bottom: 1px solid #eee;
+}
+
+.tool-modal-header h2 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 24px;
+}
+
+.tool-modal-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-modal-category {
+  background: #007bff;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.tool-modal-time {
+  color: #666;
+  font-size: 12px;
+}
+
+.tool-modal-priority {
+  background: #ff4444;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tool-modal-body {
+  padding: 24px;
+}
+
+.tool-modal-description,
+.tool-modal-instructions {
+  margin-bottom: 24px;
+}
+
+.tool-modal-description h3,
+.tool-modal-instructions h3 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.tool-modal-description p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.instructions-content {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.instructions-steps {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.instructions-steps li {
+  margin-bottom: 8px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.default-instructions {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.default-instructions p {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-weight: 500;
+}
+
+.default-instructions ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.default-instructions li {
+  margin-bottom: 8px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.tool-modal-tags {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+  color: #666;
+}
+
+.tool-modal-footer {
+  padding: 24px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: center;
+}
+
+.tool-modal-thankyou-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.tool-modal-thankyou-btn:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
+}
+
+.tool-modal-thankyou-btn:active {
+  transform: translateY(0);
+}
+
