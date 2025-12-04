@@ -229,10 +229,10 @@ REACT_APP_API_URL=http://localhost:3001/api
 
 ## Support
 
-- Check `FRONTEND_SETUP.md` for frontend details
-- Check `SETUP_GUIDE.md` for detailed setup
+- Check `docs/setup/FRONTEND_SETUP.md` for frontend details
+- Check `docs/setup/SETUP_GUIDE.md` for detailed setup
 - Check `docs/NOTIFICATION_SYSTEM.md` for notification system
-- Review `PROJECT_PLAN.md` for architecture overview
+- Review `docs/PROJECT_PLAN.md` for architecture overview
 
 ---
 

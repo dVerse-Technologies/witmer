@@ -137,5 +137,5 @@ Update `frontend/src/components/NotificationBell.js` to use the production backe
 
 ---
 
-**Need help?** Check `DEPLOYMENT_GUIDE.md` for detailed instructions.
+**Need help?** Check `docs/deployment/DEPLOYMENT_GUIDE.md` for detailed instructions.
 

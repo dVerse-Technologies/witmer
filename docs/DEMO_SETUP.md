@@ -201,5 +201,5 @@ For production deployment:
 For issues or questions, refer to:
 - `docs/API_ENDPOINTS.md` - API documentation
 - `docs/IMPLEMENTATION_SUMMARY.md` - Implementation details
-- `TROUBLESHOOTING.md` - Common issues
+- `docs/troubleshooting/TROUBLESHOOTING.md` - Common issues
 

@@ -290,5 +290,5 @@ After setup, verify:
 
 If everything works, you're ready to demo the application!
 
-**Next:** Follow `DEMO_SETUP.md` for testing different features.
+**Next:** Follow `docs/DEMO_SETUP.md` for testing different features.
 

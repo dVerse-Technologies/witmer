@@ -355,7 +355,7 @@
 
 1. **Production Infrastructure**
 
-- Review `DEPLOYMENT_GUIDE.md` and enhance
+- Review `docs/deployment/DEPLOYMENT_GUIDE.md` and enhance
 - Set up Kubernetes/EKS production environment
 - Configure production database
 - Set up monitoring and logging

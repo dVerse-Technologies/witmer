@@ -219,9 +219,9 @@ npm start
 Once everything is working:
 
 1. **Read the Documentation**:
-   - `PROJECT_PLAN.md` - Overall architecture
-   - `SETUP_GUIDE.md` - Detailed setup
-   - `INTEGRATION_GUIDE.md` - How to integrate with tool backend
+   - `docs/PROJECT_PLAN.md` - Overall architecture
+   - `docs/setup/SETUP_GUIDE.md` - Detailed setup
+   - `docs/INTEGRATION_GUIDE.md` - How to integrate with tool backend
    - `docs/API.md` - API documentation
 
 2. **Test Features**:

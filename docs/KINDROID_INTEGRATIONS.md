@@ -166,7 +166,7 @@ Potential features to add (inspired by Kindroid):
 
 ## References
 
-- Kindroid Documentation: See `Kindroid_Documentation.md`
+- Kindroid Documentation: See `docs/Kindroid_Documentation.md`
 - Kindroid Memory System: Lines 130-162
 - Kindroid Proactive Mode: Lines 117-118
 

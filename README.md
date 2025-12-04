@@ -2130,7 +2130,7 @@ If you encounter issues:
 - **API Documentation:** See `docs/API.md`
 - **Implementation Details:** See `docs/IMPLEMENTATION_SUMMARY.md`
 - **Architecture:** See `docs/architecture/system-architecture.md`
-- **Project Plan:** See `PROJECT_PLAN.md`
+- **Project Plan:** See `docs/PROJECT_PLAN.md`
 
 ### Contact
 
@@ -2245,7 +2245,16 @@ witmer/
 │   └── package.json
 ├── database/            # Database scripts
 │   └── schema.sql      # Database schema
-└── docs/               # Documentation
+├── deployment/         # Deployment documentation
+│   └── README.md       # Deployment configs info
+├── docs/               # Documentation
+│   ├── setup/          # Setup guides
+│   ├── deployment/     # Deployment guides
+│   ├── testing/        # Testing guides
+│   ├── troubleshooting/# Troubleshooting guides
+│   └── ...            # Other documentation
+├── old_files/          # Obsolete/debug files (archived)
+└── README.md           # This file
 ```
 
 ---

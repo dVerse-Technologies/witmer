@@ -194,7 +194,7 @@ Tests are designed to run in CI/CD pipelines:
 
 ## Migration from Manual Testing
 
-The automated tests replace the manual Postman testing guide (`TESTING_GUIDE.md`). The manual guide is kept as reference documentation.
+The automated tests replace the manual Postman testing guide (`docs/testing/TESTING_GUIDE.md`). The manual guide is kept as reference documentation.
 
 ### Benefits of Automation
 - ✅ Faster execution

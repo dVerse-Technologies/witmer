@@ -289,7 +289,7 @@ Customize in `toolService.js`:
 ## Support
 
 For questions or issues:
-- Review `SETUP_GUIDE.md` for setup help
-- Check `PROJECT_PLAN.md` for architecture overview
+- Review `docs/setup/SETUP_GUIDE.md` for setup help
+- Check `docs/PROJECT_PLAN.md` for architecture overview
 - See `docs/KINDROID_INTEGRATIONS.md` for feature details
 

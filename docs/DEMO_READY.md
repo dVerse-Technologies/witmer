@@ -196,7 +196,7 @@ psql -d mindn_db -f database/schema.sql
 
 ## Documentation Files
 
-- `DEMO_SETUP.md` - Setup instructions
+- `docs/DEMO_SETUP.md` - Setup instructions
 - `docs/DEMO_FEATURES.md` - Feature guide
 - `docs/API_ENDPOINTS.md` - API reference
 - `docs/IMPLEMENTATION_SUMMARY.md` - Implementation details
@@ -205,8 +205,8 @@ psql -d mindn_db -f database/schema.sql
 ## Support
 
 For setup issues, refer to:
-- `DEMO_SETUP.md` - Setup guide
-- `TROUBLESHOOTING.md` - Common issues
+- `docs/DEMO_SETUP.md` - Setup guide
+- `docs/troubleshooting/TROUBLESHOOTING.md` - Common issues
 - `docs/API_ENDPOINTS.md` - API documentation
 
 ---
