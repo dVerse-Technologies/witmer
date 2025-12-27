@@ -1,0 +1,192 @@
+"""Example usage of the Mind Zone Chatbot."""
+import requests
+import json
+from datetime import datetime, timedelta
+
+# API base URL
+BASE_URL = "http://localhost:8000"
+
+def example_chat():
+    """Example of chatting with the bot."""
+    print("=" * 60)
+    print("Example: Chat with the Bot")
+    print("=" * 60)
+    
+    user_id = "example_user_123"
+    
+    # Example messages
+    messages = [
+        "I'm feeling really stressed about my upcoming deadline",
+        "I'm stuck on a creative problem and can't think of new ideas",
+        "I keep getting distracted and can't focus on my work",
+        "My team isn't communicating well and it's affecting our project"
+    ]
+    
+    for message in messages:
+        print(f"\n👤 User: {message}")
+        
+        response = requests.post(
+            f"{BASE_URL}/chat",
+            json={"message": message, "user_id": user_id}
+        )
+        
+        if response.status_code == 200:
+            data = response.json()
+            print(f"🤖 Bot: {data['response']}")
+            print(f"   Zone: {data.get('zone', 'N/A')}")
+            print(f"   Mood: {data.get('mood', 'N/A')}")
+            print(f"   Intent ID: {data.get('intent_id', 'N/A')}")
+            print(f"   Link: {data.get('link_url', 'N/A')}")
+        else:
+            print(f"❌ Error: {response.status_code} - {response.text}")
+        
+        print("-" * 60)
+
+
+def example_history():
+    """Example of retrieving conversation history."""
+    print("\n" + "=" * 60)
+    print("Example: Get Conversation History")
+    print("=" * 60)
+    
+    user_id = "example_user_123"
+    
+    response = requests.get(f"{BASE_URL}/history/{user_id}")
+    
+    if response.status_code == 200:
+        data = response.json()
+        print(f"\nTotal Messages: {len(data['messages'])}")
+        print(f"\nZone Preferences:")
+        for zone, count in data['zone_preferences'].items():
+            print(f"  {zone}: {count}")
+        
+        print(f"\nRecent Messages:")
+        for msg in data['messages'][-3:]:
+            role = msg.get('role', 'unknown')
+            content = msg.get('content', '')[:100]
+            print(f"  {role}: {content}...")
+    else:
+        print(f"❌ Error: {response.status_code} - {response.text}")
+
+
+def example_nudges():
+    """Example of creating and checking nudges."""
+    print("\n" + "=" * 60)
+    print("Example: Create Smart Nudge")
+    print("=" * 60)
+    
+    user_id = "example_user_123"
+    
+    # Create a smart nudge for focus zone
+    response = requests.post(
+        f"{BASE_URL}/nudges/{user_id}/smart",
+        params={"zone": "focus"}
+    )
+    
+    if response.status_code == 200:
+        data = response.json()
+        print(f"\n✅ Nudge Created:")
+        print(f"   Message: {data['nudge']['message']}")
+        print(f"   Scheduled: {data['nudge']['scheduled_time']}")
+        print(f"   Zone: {data['nudge'].get('zone', 'N/A')}")
+    else:
+        print(f"❌ Error: {response.status_code} - {response.text}")
+    
+    # Check pending nudges
+    print("\n" + "=" * 60)
+    print("Example: Check Pending Nudges")
+    print("=" * 60)
+    
+    response = requests.get(f"{BASE_URL}/nudges/{user_id}/pending")
+    
+    if response.status_code == 200:
+        data = response.json()
+        print(f"\nPending Nudges: {data['count']}")
+        for nudge in data['pending_nudges']:
+            print(f"  - {nudge['message']}")
+    else:
+        print(f"❌ Error: {response.status_code} - {response.text}")
+
+
+def example_time_context():
+    """Example of getting time context."""
+    print("\n" + "=" * 60)
+    print("Example: Get Time Context")
+    print("=" * 60)
+    
+    user_id = "example_user_123"
+    
+    response = requests.get(f"{BASE_URL}/time-context/{user_id}")
+    
+    if response.status_code == 200:
+        data = response.json()
+        context = data['time_context']
+        print(f"\nCurrent Time Context:")
+        print(f"  Time Period: {context['time_period']}")
+        print(f"  Hour: {context['hour']}")
+        print(f"  Is Work Hours: {context['is_work_hours']}")
+        print(f"  Is Weekend: {context['is_weekend']}")
+        
+        if data.get('suggestion'):
+            suggestion = data['suggestion']
+            print(f"\nTime-Based Suggestion:")
+            print(f"  Zone: {suggestion['zone']}")
+            print(f"  Message: {suggestion['message']}")
+    else:
+        print(f"❌ Error: {response.status_code} - {response.text}")
+
+
+def example_zones():
+    """Example of getting zone information."""
+    print("\n" + "=" * 60)
+    print("Example: Get Zone Information")
+    print("=" * 60)
+    
+    response = requests.get(f"{BASE_URL}/zones")
+    
+    if response.status_code == 200:
+        data = response.json()
+        print("\nAvailable Zones:")
+        for zone, info in data['descriptions'].items():
+            print(f"\n  {info['name']} ({zone})")
+            print(f"    Scenario: {info['scenario']}")
+            print(f"    Keywords: {', '.join(info['keywords'][:3])}...")
+    else:
+        print(f"❌ Error: {response.status_code} - {response.text}")
+
+
+if __name__ == "__main__":
+    print("\n" + "=" * 60)
+    print("Mind Zone Chatbot - Example Usage")
+    print("=" * 60)
+    print("\nMake sure the API server is running:")
+    print("  python main.py")
+    print("\nPress Enter to continue...")
+    input()
+    
+    try:
+        # Test API connection
+        response = requests.get(f"{BASE_URL}/")
+        if response.status_code != 200:
+            print(f"❌ Cannot connect to API at {BASE_URL}")
+            print("Make sure the server is running!")
+            exit(1)
+        
+        # Run examples
+        example_chat()
+        example_history()
+        example_nudges()
+        example_time_context()
+        example_zones()
+        
+        print("\n" + "=" * 60)
+        print("Examples completed!")
+        print("=" * 60)
+        
+    except requests.exceptions.ConnectionError:
+        print(f"\n❌ Cannot connect to API at {BASE_URL}")
+        print("Make sure the server is running:")
+        print("  python main.py")
+    except Exception as e:
+        print(f"\n❌ Error: {e}")
+

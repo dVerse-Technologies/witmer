@@ -1,0 +1,174 @@
+{
+	"info": {
+		"_postman_id": "mind-zone-chatbot-collection",
+		"name": "Mind Zone Chatbot API",
+		"description": "Collection for testing the Mind Zone Chatbot API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Chat - Test Endpoint",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"I'm feeling stressed about deadlines\",\n    \"user_id\": \"user1\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/chat/test?message=I'm feeling stressed about deadlines&user_id=user1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"chat",
+						"test"
+					],
+					"query": [
+						{
+							"key": "message",
+							"value": "I'm feeling stressed about deadlines"
+						},
+						{
+							"key": "user_id",
+							"value": "user1"
+						}
+					]
+				},
+				"description": "Simple test endpoint for chatbot - use query parameters or form-data"
+			},
+			"response": []
+		},
+		{
+			"name": "Chat - Full Endpoint (JSON Body)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"I'm feeling stressed about deadlines\",\n    \"user_id\": \"user1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/chat",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"chat"
+					]
+				},
+				"description": "Full chatbot endpoint with JSON body - returns detailed response"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Conversation History",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/history/user1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"history",
+						"user1"
+					]
+				},
+				"description": "Get conversation history for a user"
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Profile",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/profile/user1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"profile",
+						"user1"
+					]
+				},
+				"description": "Get user profile information"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Zones",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/zones",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"zones"
+					]
+				},
+				"description": "Get information about all zones"
+			},
+			"response": []
+		},
+		{
+			"name": "API Root",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						""
+					]
+				},
+				"description": "API root endpoint"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+
