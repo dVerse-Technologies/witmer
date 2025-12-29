@@ -1,11 +1,14 @@
 """FastAPI application for the chatbot API."""
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import Optional, List, Dict
 from src.core.chatbot import Chatbot
 from src.core.time_awareness import TimeAwareness
 from src.config.config import Config
+import os
 import json
 
 app = FastAPI(title="Mind Zone Chatbot API", version="1.0.0")
@@ -75,20 +78,50 @@ class NudgeRequest(BaseModel):
     link_url: Optional[str] = None
 
 
-@app.get("/")
-async def root():
-    """Root endpoint."""
-    return {
-        "message": "Mind Zone Chatbot API",
-        "version": "1.0.0",
-        "features": [
-            "Intent detection and zone mapping",
-            "Context memory",
-            "Mood analysis",
-            "Safety monitoring",
-            "Time awareness and proactive nudges"
-        ]
-    }
+# Serve GUI static files (React build or development)
+gui_build_path = os.path.join(Config.PROJECT_ROOT, "gui", "build")
+gui_public_path = os.path.join(Config.PROJECT_ROOT, "gui", "public")
+
+# Check for React build first (production), then fallback to public folder
+if os.path.exists(gui_build_path):
+    app.mount("/static", StaticFiles(directory=os.path.join(gui_build_path, "static")), name="static")
+    @app.get("/")
+    async def root():
+        """Root endpoint - serve React build."""
+        return FileResponse(os.path.join(gui_build_path, "index.html"))
+    @app.get("/{full_path:path}")
+    async def serve_react_app(full_path: str):
+        """Serve React app for all routes (SPA routing)."""
+        # Don't serve API routes
+        if full_path.startswith("api/") or full_path.startswith("chat") or full_path.startswith("history") or full_path.startswith("profile") or full_path.startswith("zones") or full_path.startswith("docs") or full_path.startswith("openapi.json"):
+            raise HTTPException(status_code=404)
+        file_path = os.path.join(gui_build_path, full_path)
+        if os.path.exists(file_path) and os.path.isfile(file_path):
+            return FileResponse(file_path)
+        # For SPA routing, return index.html
+        return FileResponse(os.path.join(gui_build_path, "index.html"))
+elif os.path.exists(gui_public_path):
+    app.mount("/gui", StaticFiles(directory=gui_public_path, html=True), name="gui")
+    @app.get("/")
+    async def root():
+        """Root endpoint - serve GUI."""
+        return FileResponse(os.path.join(gui_public_path, "index.html"))
+else:
+    @app.get("/")
+    async def root():
+        """Root endpoint."""
+        return {
+            "message": "Mind Zone Chatbot API",
+            "version": "1.0.0",
+            "features": [
+                "Intent detection and zone mapping",
+                "Context memory",
+                "Mood analysis",
+                "Safety monitoring",
+                "Time awareness and proactive nudges"
+            ],
+            "gui": "GUI not found. Run 'npm install && npm start' in the gui folder, or build with 'npm run build'."
+        }
 
 
 @app.post("/chat", response_model=ChatResponse)
@@ -317,4 +350,4 @@ async def get_zones():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=7005)

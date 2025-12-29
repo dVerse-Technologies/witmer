@@ -1,5 +1,51 @@
 # Mind Zone Chatbot
 
+## Quick Start
+
+### 1. Install Dependencies
+
+**Backend (Python):**
+```bash
+pip install -r requirements.txt
+```
+
+**Frontend (React):**
+```bash
+cd gui
+npm install
+```
+
+### 2. Set Up Environment
+
+Create `.env` file in project root:
+```
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+### 3. Run the Project
+
+**Terminal 1 - Start Backend:**
+```bash
+python run.py
+```
+
+**Terminal 2 - Start Frontend:**
+```bash
+cd gui
+npm start
+```
+
+### 4. Access the Application
+
+- **Chatbot UI:** http://localhost:3000
+- **API Docs:** http://localhost:7005/docs
+
+For detailed instructions, see [HOW_TO_RUN_PROJECT.md](HOW_TO_RUN_PROJECT.md)
+
+---
+
+# Mind Zone Chatbot
+
 An intelligent chatbot system that analyzes user input, detects intent, maps to zones (Resilience, Creativity, Focus, Synergy), and provides personalized responses with context memory, mood analysis, and safety monitoring.
 
 ## Project Structure

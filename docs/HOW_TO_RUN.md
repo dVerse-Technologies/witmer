@@ -19,8 +19,9 @@
    ```
 
 4. **Access the API:**
-   - API: http://localhost:8000
-   - Docs: http://localhost:8000/docs
+   - Website: http://localhost:7005
+   - API: http://localhost:7005
+   - Docs: http://localhost:7005/docs
 
 ## Project Structure
 

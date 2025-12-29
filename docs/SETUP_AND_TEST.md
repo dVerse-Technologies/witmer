@@ -36,20 +36,20 @@ OPENAI_API_KEY=your_openai_api_key_here
 python run.py
 ```
 
-The server will start on `http://localhost:8000`
+The server will start on `http://localhost:7005`
 
 You should see output similar to:
 ```
 INFO:     Started server process
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://0.0.0.0:7005 (Press CTRL+C to quit)
 ```
 
-**Note:** If port 8000 is already in use, kill the existing process first:
+**Note:** If port 7005 is already in use, kill the existing process first:
 - **Windows PowerShell:**
   ```powershell
-  Get-NetTCPConnection -LocalPort 8000 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ -Force }
+  Get-NetTCPConnection -LocalPort 7005 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ -Force }
   ```
 
 ## Step 5: Import Postman Collection

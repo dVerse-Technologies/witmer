@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Zone Chatbot - AI-Powered Mental Wellness Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-container">
+                <div class="logo-section">
+                    <div class="logo-icon">🧠</div>
+                    <div class="logo-text">
+                        <h1>Mind Zone</h1>
+                        <span class="tagline">AI Wellness Assistant</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="infoBtn" class="btn-icon" title="Conversation Info">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </button>
+                    <button id="profileBtn" class="btn-icon" title="User Profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <button id="clearBtn" class="btn-secondary">Clear Chat</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Chat Container -->
+            <div class="chat-section">
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="welcome-screen">
+                            <div class="welcome-icon">✨</div>
+                            <h2>Welcome to Mind Zone</h2>
+                            <p class="welcome-subtitle">Your AI-powered mental wellness assistant</p>
+                            <div class="welcome-features">
+                                <div class="feature-card">
+                                    <div class="feature-icon">💪</div>
+                                    <h3>Resilience</h3>
+                                    <p>Build strength and bounce back</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🎨</div>
+                                    <h3>Creativity</h3>
+                                    <p>Unlock your creative potential</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🎯</div>
+                                    <h3>Focus</h3>
+                                    <p>Enhance concentration and clarity</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🤝</div>
+                                    <h3>Synergy</h3>
+                                    <p>Foster collaboration and harmony</p>
+                                </div>
+                            </div>
+                            <p class="welcome-cta">How can I assist you today?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-section">
+                    <div class="input-container">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Type your message here..." 
+                                rows="1"
+                                autocomplete="off"
+                            ></textarea>
+                            <button id="sendBtn" class="send-button" title="Send message">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="status-bar">
+                            <div class="status-indicator">
+                                <span class="status-dot"></span>
+                                <span id="statusText" class="status-text">Ready</span>
+                            </div>
+                            <div class="user-info">
+                                <span class="user-label">User:</span>
+                                <span id="userIdDisplay" class="user-id">default</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Conversation Insights</h3>
+                    <button id="closeSidebar" class="close-btn">×</button>
+                </div>
+                <div class="sidebar-content">
+                    <div class="insight-card">
+                        <div class="insight-label">Current Zone</div>
+                        <div id="zoneDisplay" class="insight-value zone-value">-</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-label">Detected Mood</div>
+                        <div id="moodDisplay" class="insight-value mood-value">-</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-label">Conversation Stage</div>
+                        <div id="stageDisplay" class="insight-value stage-value">-</div>
+                    </div>
+                    <div class="insight-card" id="linkSection" style="display: none;">
+                        <div class="insight-label">Resource Available</div>
+                        <a id="resourceLink" href="#" target="_blank" class="resource-link">
+                            <span>Open Resource</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>User Profile</h2>
+                <button class="close-btn" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-section">
+                    <label for="profileUserId">User ID</label>
+                    <div class="input-group">
+                        <input type="text" id="profileUserId" value="default" placeholder="Enter user ID">
+                        <button id="updateUserId" class="btn-primary">Update</button>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3>Zone Preferences</h3>
+                    <div id="zonePreferences" class="zone-preferences">
+                        <p class="empty-state">No zone preferences yet. Start chatting to see your preferences!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
