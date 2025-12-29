@@ -54,3 +54,4 @@ This creates an optimized build in the `build/` folder. The FastAPI server will 
 - ✅ User profile management
 - ✅ Responsive design
 
+

@@ -370,3 +370,392 @@ class LanceDBStorage:
                 schedule[key] = value
         
         return schedule
+    
+    # User Authentication Methods
+    def create_user(self, user_id: str, email: str, password_hash: str, name: str, role: str = "user", team_id: Optional[str] = None):
+        """Create a new user."""
+        record = {
+            "user_id": user_id,
+            "email": email,
+            "password_hash": password_hash,
+            "name": name,
+            "role": role,
+            "team_id": team_id or "",
+            "created_at": datetime.now().isoformat(),
+            "last_login": ""
+        }
+        
+        self._ensure_table_exists("users", record)
+        
+        try:
+            table = self.db.open_table("users")
+            df = table.to_pandas()
+        except:
+            df = pd.DataFrame()
+        
+        # Check if user already exists
+        if not df.empty and (df["email"] == email).any():
+            raise ValueError("User with this email already exists")
+        
+        new_df = pd.DataFrame([record])
+        if not df.empty:
+            df = pd.concat([df, new_df], ignore_index=True)
+            self.db.create_table("users", df, mode="overwrite")
+        else:
+            self.db.create_table("users", new_df, mode="overwrite")
+    
+    def get_user_by_email(self, email: str) -> Optional[Dict[str, Any]]:
+        """Get user by email."""
+        try:
+            table = self.db.open_table("users")
+            df = table.to_pandas()
+        except:
+            return None
+        
+        if df.empty:
+            return None
+        
+        df = df[df["email"] == email]
+        if df.empty:
+            return None
+        
+        row = df.iloc[0]
+        return {
+            "user_id": row["user_id"],
+            "email": row["email"],
+            "password_hash": row["password_hash"],
+            "name": row["name"],
+            "role": row["role"],
+            "team_id": row["team_id"] if pd.notna(row["team_id"]) and row["team_id"] else None,
+            "created_at": row["created_at"],
+            "last_login": row["last_login"] if pd.notna(row["last_login"]) and row["last_login"] else None
+        }
+    
+    def get_user(self, user_id: str) -> Optional[Dict[str, Any]]:
+        """Get user by user_id."""
+        try:
+            table = self.db.open_table("users")
+            df = table.to_pandas()
+        except:
+            return None
+        
+        if df.empty:
+            return None
+        
+        df = df[df["user_id"] == user_id]
+        if df.empty:
+            return None
+        
+        row = df.iloc[0]
+        return {
+            "user_id": row["user_id"],
+            "email": row["email"],
+            "name": row["name"],
+            "role": row["role"],
+            "team_id": row["team_id"] if pd.notna(row["team_id"]) and row["team_id"] else None,
+            "created_at": row["created_at"],
+            "last_login": row["last_login"] if pd.notna(row["last_login"]) and row["last_login"] else None
+        }
+    
+    def update_user_login(self, user_id: str):
+        """Update user's last login time."""
+        try:
+            table = self.db.open_table("users")
+            df = table.to_pandas()
+        except:
+            return
+        
+        if df.empty:
+            return
+        
+        mask = df["user_id"] == user_id
+        if mask.any():
+            df.loc[mask, "last_login"] = datetime.now().isoformat()
+            self.db.create_table("users", df, mode="overwrite")
+    
+    def get_all_users(self) -> List[Dict[str, Any]]:
+        """Get all users (admin only)."""
+        try:
+            table = self.db.open_table("users")
+            df = table.to_pandas()
+        except:
+            return []
+        
+        if df.empty:
+            return []
+        
+        users = []
+        for _, row in df.iterrows():
+            users.append({
+                "user_id": row["user_id"],
+                "email": row["email"],
+                "name": row["name"],
+                "role": row["role"],
+                "team_id": row["team_id"] if pd.notna(row["team_id"]) and row["team_id"] else None,
+                "created_at": row["created_at"]
+            })
+        return users
+    
+    # Team Methods
+    def create_team(self, team_id: str, team_name: str, team_code: str, admin_id: str):
+        """Create a new team."""
+        record = {
+            "team_id": team_id,
+            "team_name": team_name,
+            "team_code": team_code,
+            "admin_id": admin_id,
+            "created_at": datetime.now().isoformat()
+        }
+        
+        self._ensure_table_exists("teams", record)
+        
+        try:
+            table = self.db.open_table("teams")
+            df = table.to_pandas()
+        except:
+            df = pd.DataFrame()
+        
+        new_df = pd.DataFrame([record])
+        if not df.empty:
+            df = pd.concat([df, new_df], ignore_index=True)
+            self.db.create_table("teams", df, mode="overwrite")
+        else:
+            self.db.create_table("teams", new_df, mode="overwrite")
+    
+    def get_team_by_code(self, team_code: str) -> Optional[Dict[str, Any]]:
+        """Get team by code."""
+        try:
+            table = self.db.open_table("teams")
+            df = table.to_pandas()
+        except:
+            return None
+        
+        if df.empty:
+            return None
+        
+        df = df[df["team_code"] == team_code]
+        if df.empty:
+            return None
+        
+        row = df.iloc[0]
+        return {
+            "team_id": row["team_id"],
+            "team_name": row["team_name"],
+            "team_code": row["team_code"],
+            "admin_id": row["admin_id"],
+            "created_at": row["created_at"]
+        }
+    
+    def get_all_teams(self) -> List[Dict[str, Any]]:
+        """Get all teams."""
+        try:
+            table = self.db.open_table("teams")
+            df = table.to_pandas()
+        except:
+            return []
+        
+        if df.empty:
+            return []
+        
+        teams = []
+        for _, row in df.iterrows():
+            # Count team members
+            users_table = self.db.open_table("users")
+            users_df = users_table.to_pandas()
+            member_count = len(users_df[users_df["team_id"] == row["team_id"]]) if not users_df.empty else 0
+            
+            teams.append({
+                "team_id": row["team_id"],
+                "team_name": row["team_name"],
+                "team_code": row["team_code"],
+                "admin_id": row["admin_id"],
+                "member_count": member_count,
+                "created_at": row["created_at"]
+            })
+        return teams
+    
+    # Activity Tracking Methods
+    def add_activity(self, user_id: str, activity_id: str, activity_type: str, metadata: Dict = None, timestamp: str = None):
+        """Add an activity record."""
+        if timestamp is None:
+            timestamp = datetime.now().isoformat()
+        
+        record = {
+            "user_id": user_id,
+            "activity_id": activity_id,
+            "activity_type": activity_type,
+            "metadata": json.dumps(metadata or {}),
+            "timestamp": timestamp,
+            "created_at": datetime.now()
+        }
+        
+        self._ensure_table_exists("activities", record)
+        
+        try:
+            table = self.db.open_table("activities")
+            df = table.to_pandas()
+        except:
+            df = pd.DataFrame()
+        
+        new_df = pd.DataFrame([record])
+        if not df.empty:
+            df = pd.concat([df, new_df], ignore_index=True)
+            self.db.create_table("activities", df, mode="overwrite")
+        else:
+            self.db.create_table("activities", new_df, mode="overwrite")
+    
+    def get_activities(self, user_id: str, limit: Optional[int] = 100) -> List[Dict[str, Any]]:
+        """Get activities for a user."""
+        try:
+            table = self.db.open_table("activities")
+            df = table.to_pandas()
+        except:
+            return []
+        
+        if df.empty:
+            return []
+        
+        df = df[df["user_id"] == user_id]
+        df = df.sort_values("timestamp", ascending=False)
+        
+        if limit:
+            df = df.head(limit)
+        
+        activities = []
+        for _, row in df.iterrows():
+            try:
+                metadata = json.loads(row["metadata"]) if pd.notna(row["metadata"]) else {}
+            except:
+                metadata = {}
+            
+            activities.append({
+                "activity_id": row["activity_id"],
+                "activity_type": row["activity_type"],
+                "metadata": metadata,
+                "timestamp": row["timestamp"]
+            })
+        
+        return activities
+    
+    # Behavior Tracking Methods
+    def add_behavior(self, user_id: str, behavior_id: str, pattern: str, frequency: str, description: str):
+        """Add a behavior pattern."""
+        record = {
+            "user_id": user_id,
+            "behavior_id": behavior_id,
+            "pattern": pattern,
+            "frequency": frequency,
+            "description": description,
+            "created_at": datetime.now().isoformat()
+        }
+        
+        self._ensure_table_exists("behaviors", record)
+        
+        try:
+            table = self.db.open_table("behaviors")
+            df = table.to_pandas()
+        except:
+            df = pd.DataFrame()
+        
+        new_df = pd.DataFrame([record])
+        if not df.empty:
+            df = pd.concat([df, new_df], ignore_index=True)
+            self.db.create_table("behaviors", df, mode="overwrite")
+        else:
+            self.db.create_table("behaviors", new_df, mode="overwrite")
+    
+    def get_behaviors(self, user_id: str) -> List[Dict[str, Any]]:
+        """Get behaviors for a user."""
+        try:
+            table = self.db.open_table("behaviors")
+            df = table.to_pandas()
+        except:
+            return []
+        
+        if df.empty:
+            return []
+        
+        df = df[df["user_id"] == user_id]
+        
+        behaviors = []
+        for _, row in df.iterrows():
+            behaviors.append({
+                "behavior_id": row["behavior_id"],
+                "pattern": row["pattern"],
+                "frequency": row["frequency"],
+                "description": row["description"],
+                "created_at": row["created_at"]
+            })
+        
+        return behaviors
+    
+    # Micro Habits Methods
+    def add_habit(self, user_id: str, habit_id: str, name: str, frequency: str):
+        """Add a micro habit."""
+        record = {
+            "user_id": user_id,
+            "habit_id": habit_id,
+            "name": name,
+            "frequency": frequency,
+            "current_streak": 0,
+            "total_completions": 0,
+            "created_at": datetime.now().isoformat()
+        }
+        
+        self._ensure_table_exists("habits", record)
+        
+        try:
+            table = self.db.open_table("habits")
+            df = table.to_pandas()
+        except:
+            df = pd.DataFrame()
+        
+        new_df = pd.DataFrame([record])
+        if not df.empty:
+            df = pd.concat([df, new_df], ignore_index=True)
+            self.db.create_table("habits", df, mode="overwrite")
+        else:
+            self.db.create_table("habits", new_df, mode="overwrite")
+    
+    def get_habits(self, user_id: str) -> List[Dict[str, Any]]:
+        """Get habits for a user."""
+        try:
+            table = self.db.open_table("habits")
+            df = table.to_pandas()
+        except:
+            return []
+        
+        if df.empty:
+            return []
+        
+        df = df[df["user_id"] == user_id]
+        
+        habits = []
+        for _, row in df.iterrows():
+            habits.append({
+                "habit_id": row["habit_id"],
+                "name": row["name"],
+                "frequency": row["frequency"],
+                "current_streak": int(row["current_streak"]) if pd.notna(row["current_streak"]) else 0,
+                "total_completions": int(row["total_completions"]) if pd.notna(row["total_completions"]) else 0,
+                "created_at": row["created_at"]
+            })
+        
+        return habits
+    
+    def mark_habit_complete(self, user_id: str, habit_id: str, date: str):
+        """Mark a habit as complete for a date."""
+        try:
+            table = self.db.open_table("habits")
+            df = table.to_pandas()
+        except:
+            return
+        
+        if df.empty:
+            return
+        
+        mask = (df["user_id"] == user_id) & (df["habit_id"] == habit_id)
+        if mask.any():
+            df.loc[mask, "total_completions"] = df.loc[mask, "total_completions"].astype(int) + 1
+            df.loc[mask, "current_streak"] = df.loc[mask, "current_streak"].astype(int) + 1
+            self.db.create_table("habits", df, mode="overwrite")

@@ -2,25 +2,25 @@ import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import ChatMessage from './components/ChatMessage';
 import ChatInput from './components/ChatInput';
-import Sidebar from './components/Sidebar';
 import ProfileModal from './components/ProfileModal';
+import AuthModal from './components/AuthModal';
+import AdminPanel from './components/AdminPanel';
+import TrackingPanel from './components/TrackingPanel';
 
 // Use relative URL in development (proxied), or full URL if needed
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:7005';
 
 function App() {
   const [messages, setMessages] = useState([]);
-  const [currentUserId, setCurrentUserId] = useState('default');
+  const [currentUserId, setCurrentUserId] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
-  const [conversationInfo, setConversationInfo] = useState({
-    zone: null,
-    mood: null,
-    stage: null,
-    linkUrl: null,
-    linkType: null
-  });
+  const [authModalOpen, setAuthModalOpen] = useState(true);
+  const [adminPanelOpen, setAdminPanelOpen] = useState(false);
+  const [trackingPanelOpen, setTrackingPanelOpen] = useState(false);
+  const [userRole, setUserRole] = useState('user');
+  const [userToken, setUserToken] = useState(null);
   const messagesEndRef = useRef(null);
   const chatContainerRef = useRef(null);
 
@@ -33,8 +33,25 @@ function App() {
   }, [messages]);
 
   useEffect(() => {
-    loadConversationHistory();
-  }, [currentUserId]);
+    // Check for stored authentication
+    const storedToken = localStorage.getItem('authToken');
+    const storedUserId = localStorage.getItem('userId');
+    const storedRole = localStorage.getItem('userRole');
+    
+    if (storedToken && storedUserId) {
+      setUserToken(storedToken);
+      setCurrentUserId(storedUserId);
+      setUserRole(storedRole || 'user');
+      setIsAuthenticated(true);
+      setAuthModalOpen(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated && currentUserId) {
+      loadConversationHistory();
+    }
+  }, [currentUserId, isAuthenticated]);
 
   const loadConversationHistory = async () => {
     try {
@@ -72,6 +89,7 @@ function App() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${userToken}`
         },
         body: JSON.stringify({
           message: messageText,
@@ -100,19 +118,12 @@ function App() {
       };
       setMessages(prev => [...prev, botMessage]);
 
-      // Update conversation info
-      setConversationInfo({
+      // Track activity
+      trackActivity('message_sent', {
         zone: data.zone,
         mood: data.mood,
-        stage: data.conversation_stage,
-        linkUrl: data.link_url,
-        linkType: data.link_type
+        message_length: messageText.length
       });
-
-      // Auto-open sidebar if zone detected
-      if (data.zone && !sidebarOpen) {
-        setSidebarOpen(true);
-      }
 
     } catch (error) {
       console.error('Error sending message:', error);
@@ -135,18 +146,15 @@ function App() {
 
     try {
       const response = await fetch(`${API_BASE_URL}/history/${currentUserId}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${userToken}`
+        }
       });
 
       if (response.ok) {
         setMessages([]);
-        setConversationInfo({
-          zone: null,
-          mood: null,
-          stage: null,
-          linkUrl: null,
-          linkType: null
-        });
+        trackActivity('chat_cleared', {});
       }
     } catch (error) {
       console.error('Error clearing chat:', error);
@@ -154,16 +162,54 @@ function App() {
     }
   };
 
+  const trackActivity = async (activityType, metadata) => {
+    if (!currentUserId || !isAuthenticated) return;
+    
+    try {
+      await fetch(`${API_BASE_URL}/tracking/activity`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${userToken}`
+        },
+        body: JSON.stringify({
+          user_id: currentUserId,
+          activity_type: activityType,
+          metadata: metadata,
+          timestamp: new Date().toISOString()
+        })
+      });
+    } catch (error) {
+      console.error('Error tracking activity:', error);
+    }
+  };
+
+  const handleAuthSuccess = (token, userId, role) => {
+    setUserToken(token);
+    setCurrentUserId(userId);
+    setUserRole(role);
+    setIsAuthenticated(true);
+    setAuthModalOpen(false);
+    localStorage.setItem('authToken', token);
+    localStorage.setItem('userId', userId);
+    localStorage.setItem('userRole', role);
+  };
+
+  const handleLogout = () => {
+    setUserToken(null);
+    setCurrentUserId(null);
+    setUserRole('user');
+    setIsAuthenticated(false);
+    setMessages([]);
+    setAuthModalOpen(true);
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('userRole');
+  };
+
   const updateUserId = (newUserId) => {
     setCurrentUserId(newUserId);
     setMessages([]);
-    setConversationInfo({
-      zone: null,
-      mood: null,
-      stage: null,
-      linkUrl: null,
-      linkType: null
-    });
     setProfileModalOpen(false);
   };
 
@@ -180,30 +226,51 @@ function App() {
             </div>
           </div>
           <div className="header-actions">
-            <button 
-              className="icon-btn" 
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              title="Conversation Info"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-            </button>
-            <button 
-              className="icon-btn" 
-              onClick={() => setProfileModalOpen(true)}
-              title="User Profile"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </button>
-            <button className="btn-clear" onClick={clearChat}>
-              Clear Chat
-            </button>
+            {isAuthenticated && (
+              <>
+                <button 
+                  className="icon-btn" 
+                  onClick={() => setTrackingPanelOpen(!trackingPanelOpen)}
+                  title="Tracking & Analytics"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </button>
+                {userRole === 'admin' && (
+                  <button 
+                    className="icon-btn" 
+                    onClick={() => setAdminPanelOpen(!adminPanelOpen)}
+                    title="Admin Panel"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="3" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="14" width="7" height="7"></rect>
+                      <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                  </button>
+                )}
+                <button 
+                  className="icon-btn" 
+                  onClick={() => setProfileModalOpen(true)}
+                  title="User Profile"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </button>
+                <button className="btn-clear" onClick={clearChat}>
+                  Clear Chat
+                </button>
+                <button className="btn-secondary" onClick={handleLogout}>
+                  Logout
+                </button>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -249,21 +316,45 @@ function App() {
           <ChatInput onSendMessage={sendMessage} disabled={isLoading} />
         </div>
 
-        {/* Sidebar */}
-        <Sidebar 
-          isOpen={sidebarOpen} 
-          onClose={() => setSidebarOpen(false)}
-          conversationInfo={conversationInfo}
+        {/* Admin Panel */}
+        {userRole === 'admin' && (
+          <AdminPanel
+            isOpen={adminPanelOpen}
+            onClose={() => setAdminPanelOpen(false)}
+            apiUrl={API_BASE_URL}
+            token={userToken}
+          />
+        )}
+
+        {/* Tracking Panel */}
+        <TrackingPanel
+          isOpen={trackingPanelOpen}
+          onClose={() => setTrackingPanelOpen(false)}
+          apiUrl={API_BASE_URL}
+          userId={currentUserId}
+          token={userToken}
         />
       </div>
 
-      {/* Profile Modal */}
-      <ProfileModal
-        isOpen={profileModalOpen}
-        onClose={() => setProfileModalOpen(false)}
-        currentUserId={currentUserId}
-        onUpdateUserId={updateUserId}
+      {/* Auth Modal */}
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => {}}
+        onAuthSuccess={handleAuthSuccess}
+        apiUrl={API_BASE_URL}
       />
+
+      {/* Profile Modal */}
+      {isAuthenticated && (
+        <ProfileModal
+          isOpen={profileModalOpen}
+          onClose={() => setProfileModalOpen(false)}
+          currentUserId={currentUserId}
+          onUpdateUserId={updateUserId}
+          apiUrl={API_BASE_URL}
+          token={userToken}
+        />
+      )}
     </div>
   );
 }
