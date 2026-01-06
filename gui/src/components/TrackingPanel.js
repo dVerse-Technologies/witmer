@@ -1,77 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './TrackingPanel.css';
 
-const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
-  const [activeTab, setActiveTab] = useState('activities');
-  const [activities, setActivities] = useState([]);
-  const [behaviors, setBehaviors] = useState([]);
-  const [habits, setHabits] = useState([]);
-  const [newHabit, setNewHabit] = useState({ name: '', frequency: 'daily' });
-  const [loading, setLoading] = useState(false);
+const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token, userRole, userData, onRefresh }) => {
+  const [activeTab, setActiveTab] = useState('history');
 
-  useEffect(() => {
-    if (isOpen && userId) {
-      loadData();
-    }
-  }, [isOpen, activeTab, userId]);
-
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      if (activeTab === 'activities') {
-        const response = await fetch(`${apiUrl}/tracking/activities/${userId}`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        if (response.ok) {
-          const data = await response.json();
-          setActivities(data.activities || []);
-        }
-      } else if (activeTab === 'behaviors') {
-        const response = await fetch(`${apiUrl}/tracking/behaviors/${userId}`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        if (response.ok) {
-          const data = await response.json();
-          setBehaviors(data.behaviors || []);
-        }
-      } else if (activeTab === 'habits') {
-        const response = await fetch(`${apiUrl}/tracking/habits/${userId}`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        if (response.ok) {
-          const data = await response.json();
-          setHabits(data.habits || []);
-        }
-      }
-    } catch (error) {
-      console.error('Error loading tracking data:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleAddHabit = async (e) => {
-    e.preventDefault();
-    if (!newHabit.name.trim()) return;
-
-    try {
-      const response = await fetch(`${apiUrl}/tracking/habits/${userId}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify(newHabit)
-      });
-
-      if (response.ok) {
-        setNewHabit({ name: '', frequency: 'daily' });
-        loadData();
-      }
-    } catch (error) {
-      console.error('Error adding habit:', error);
-    }
-  };
+  // Use data from userData prop (from chat endpoint)
+  const activities = userData?.activities || [];
+  const calendarEvents = userData?.calendarEvents || [];
+  const habits = userData?.habits || [];
+  const insights = userData?.insights || null;
 
   const handleMarkHabit = async (habitId, date) => {
     try {
@@ -85,7 +22,10 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
       });
 
       if (response.ok) {
-        loadData();
+        // Refresh data from chat endpoint
+        if (onRefresh) {
+          onRefresh();
+        }
       }
     } catch (error) {
       console.error('Error marking habit:', error);
@@ -99,21 +39,21 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
       <div className="tracking-overlay" onClick={onClose} />
       <div className="tracking-panel">
         <div className="tracking-header">
-          <h2>Tracking & Analytics</h2>
+          <h2>Your Zone</h2>
           <button className="close-btn" onClick={onClose}>×</button>
         </div>
         <div className="tracking-tabs">
           <button
-            className={activeTab === 'activities' ? 'active' : ''}
-            onClick={() => setActiveTab('activities')}
+            className={activeTab === 'history' ? 'active' : ''}
+            onClick={() => setActiveTab('history')}
           >
-            Activities
+            History
           </button>
           <button
-            className={activeTab === 'behaviors' ? 'active' : ''}
-            onClick={() => setActiveTab('behaviors')}
+            className={activeTab === 'calendar' ? 'active' : ''}
+            onClick={() => setActiveTab('calendar')}
           >
-            Behaviors
+            Calendar
           </button>
           <button
             className={activeTab === 'habits' ? 'active' : ''}
@@ -121,15 +61,19 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
           >
             Micro Habits
           </button>
+          <button
+            className={activeTab === 'insights' ? 'active' : ''}
+            onClick={() => setActiveTab('insights')}
+          >
+            Insights
+          </button>
         </div>
         <div className="tracking-content">
-          {loading ? (
-            <div className="loading">Loading...</div>
-          ) : (
+          {(
             <>
-              {activeTab === 'activities' && (
+              {activeTab === 'history' && (
                 <div className="tracking-section">
-                  <h3>Activity History</h3>
+                  <h3>History</h3>
                   <div className="activity-list">
                     {activities.length === 0 ? (
                       <div className="empty-state">No activities tracked yet</div>
@@ -140,10 +84,8 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
                           <div className="activity-time">
                             {new Date(activity.timestamp).toLocaleString()}
                           </div>
-                          {activity.metadata && Object.keys(activity.metadata).length > 0 && (
-                            <div className="activity-metadata">
-                              {JSON.stringify(activity.metadata, null, 2)}
-                            </div>
+                          {activity.metadata && activity.metadata.zone && (
+                            <div className="activity-zone">Zone: {activity.metadata.zone}</div>
                           )}
                         </div>
                       ))
@@ -151,18 +93,23 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
                   </div>
                 </div>
               )}
-              {activeTab === 'behaviors' && (
+              {activeTab === 'calendar' && (
                 <div className="tracking-section">
-                  <h3>Behavior Patterns</h3>
-                  <div className="behavior-list">
-                    {behaviors.length === 0 ? (
-                      <div className="empty-state">No behavior patterns detected yet</div>
+                  <h3>Calendar Events</h3>
+                  <div className="calendar-events-list">
+                    {calendarEvents.length === 0 ? (
+                      <div className="empty-state">No calendar events scheduled yet</div>
                     ) : (
-                      behaviors.map((behavior, idx) => (
-                        <div key={idx} className="behavior-item">
-                          <div className="behavior-pattern">{behavior.pattern}</div>
-                          <div className="behavior-frequency">Frequency: {behavior.frequency}</div>
-                          <div className="behavior-description">{behavior.description}</div>
+                      calendarEvents.map((event) => (
+                        <div key={event.event_id} className="calendar-event-item">
+                          <div className="event-title">{event.title}</div>
+                          <div className="event-description">{event.description}</div>
+                          <div className="event-time">
+                            {new Date(event.start_time).toLocaleString()}
+                            {event.frequency && event.frequency !== 'once' && (
+                              <span className="frequency-badge">{event.frequency}</span>
+                            )}
+                          </div>
                         </div>
                       ))
                     )}
@@ -172,26 +119,12 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
               {activeTab === 'habits' && (
                 <div className="tracking-section">
                   <h3>Micro Habits</h3>
-                  <form onSubmit={handleAddHabit} className="habit-form">
-                    <input
-                      type="text"
-                      value={newHabit.name}
-                      onChange={(e) => setNewHabit({ ...newHabit, name: e.target.value })}
-                      placeholder="Enter habit name"
-                      required
-                    />
-                    <select
-                      value={newHabit.frequency}
-                      onChange={(e) => setNewHabit({ ...newHabit, frequency: e.target.value })}
-                    >
-                      <option value="daily">Daily</option>
-                      <option value="weekly">Weekly</option>
-                    </select>
-                    <button type="submit" className="btn-primary">Add Habit</button>
-                  </form>
+                  <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.875rem', marginBottom: '1rem' }}>
+                    Micro habits are added automatically when you accept them during conversations.
+                  </p>
                   <div className="habits-list">
                     {habits.length === 0 ? (
-                      <div className="empty-state">No habits tracked yet. Add one above!</div>
+                      <div className="empty-state">No habits tracked yet. Habits are added automatically when you accept them during conversations.</div>
                     ) : (
                       habits.map((habit) => (
                         <div key={habit.habit_id} className="habit-item">
@@ -215,6 +148,39 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
                   </div>
                 </div>
               )}
+              {activeTab === 'insights' && (
+                <div className="tracking-section">
+                  <h3>Insights</h3>
+                  {insights ? (
+                    <div className="insights-content">
+                      <div className="insight-text">{insights.insight}</div>
+                      <div className="progress-section">
+                        <div className="progress-label">Overall Progress</div>
+                        <div className="progress-bar-container">
+                          <div 
+                            className="progress-bar" 
+                            style={{ width: `${insights.progress_percentage || 0}%` }}
+                          >
+                            {insights.progress_percentage || 0}%
+                          </div>
+                        </div>
+                      </div>
+                      <div className="insight-stats">
+                        <div className="stat-item">
+                          <span className="stat-label">Habits Completed:</span>
+                          <span className="stat-value">{insights.habits_completed || 0}</span>
+                        </div>
+                        <div className="stat-item">
+                          <span className="stat-label">Sessions Attended:</span>
+                          <span className="stat-value">{insights.sessions_attended || 0}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="empty-state">Insights will appear here after you start tracking habits and activities.</div>
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>
@@ -224,4 +190,5 @@ const TrackingPanel = ({ isOpen, onClose, apiUrl, userId, token }) => {
 };
 
 export default TrackingPanel;
+
 

@@ -1,0 +1,748 @@
+{
+  "conversations": [
+    {
+      "user_id": "user1",
+      "message_id": "fe66ccc9-eae0-4f28-9041-1d4b33cfdde7",
+      "role": "user",
+      "content": "I'm stuck and can't think creatively",
+      "metadata": "{\"intent_id\": \"creative_breakthrough\", \"zone\": \"creativity\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:30:00.920314",
+      "created_at": "2026-01-03T02:30:00.920314"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "fa3935f1-cf96-4a12-98f7-defe3b4a631b",
+      "role": "assistant",
+      "content": "It sounds like hitting a creative block has really thrown a wrench in your workflow, hasn't it? Let's tackle this head-on with a couple of options designed just for you: how about we start with a quick, 5-minute brainstorming session each day to gently nudge your creativity awake? Or, we could set up a one-on-one check-in this week to explore creative strategies tailored to your specific challenges. Think of these as your personal creativity boosters. Which one sparks a bit more interest for you right now? Together, we'll find the best path to get your creativity flowing again. 🎨✨\n\nFeeling like your creativity is blocked can be frustrating, but you're not alone in this. Let's explore a few tailored options to help spark that creative energy again. Here they are:\n\n1. **Micro-Habit (Daily):** Add a daily micro-habit like 5-min creative journaling to track progress and unlock new ideas.\n2. **Weekly Session:** Join a weekly live expert session for personalized guidance to rediscover your creative flow.\n3. **Activity Now:** Dive into a personalized activity right now, designed to give your creativity an immediate boost.\n\nWhich one sounds like it could help reignite your creativity today?",
+      "metadata": "{\"intent_id\": \"creative_breakthrough\", \"zone\": \"creativity\", \"variation_number\": 5}",
+      "timestamp": "2026-01-03T02:30:01.324617",
+      "created_at": "2026-01-03T02:30:01.324617"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "e11c6e16-d9b3-464a-9b2a-1f085e854646",
+      "role": "user",
+      "content": "I'm under intense pressure at work",
+      "metadata": "{\"intent_id\": \"executing_under_pressure\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:33:51.577555",
+      "created_at": "2026-01-03T02:33:51.577555"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "cb4258ef-8a05-4baa-b454-2461de1aa890",
+      "role": "assistant",
+      "content": "I'm here to help you. Let's work through this together.",
+      "metadata": "{\"intent_id\": \"executing_under_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-03T02:33:51.865209",
+      "created_at": "2026-01-03T02:33:51.865209"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "f7ed44ea-50f7-4a3f-9d41-c0a60a2868cd",
+      "role": "user",
+      "content": "I feel burned out and exhausted",
+      "metadata": "{\"intent_id\": \"executing_under_pressure\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:34:08.622259",
+      "created_at": "2026-01-03T02:34:08.622259"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "67c5a7b3-5eff-4d11-b74b-0e7a1586a237",
+      "role": "assistant",
+      "content": "I'm here to help you. Let's work through this together.",
+      "metadata": "{\"intent_id\": \"executing_under_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-03T02:34:08.996608",
+      "created_at": "2026-01-03T02:34:08.996608"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "619567fd-1f40-4d5f-a7da-3a932e7a6590",
+      "role": "user",
+      "content": "I'm having trouble making important decisions",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:35:38.129749",
+      "created_at": "2026-01-03T02:35:38.129749"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "40652779-2fb1-4a05-aa06-728d64944b33",
+      "role": "assistant",
+      "content": "I'm here to help you. Let's work through this together.",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-03T02:35:38.484207",
+      "created_at": "2026-01-03T02:35:38.484207"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "f14f4300-1742-49de-9fea-78bd3a5c28a1",
+      "role": "user",
+      "content": "I'm feeling stressed about deadlines",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:36:13.753041",
+      "created_at": "2026-01-03T02:36:13.753041"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "93712781-794e-4a4a-b4db-48ef2564da2f",
+      "role": "assistant",
+      "content": "It sounds like you're really feeling the weight of those deadlines, and that burnout and exhaustion are heavy on your shoulders. How about we try a small step to ease that pressure? Let's start with a simple, yet powerful, 10-minute guided relaxation technique focused on deep breathing to help clear your mind and boost decision-making. Think of it as a mini-vacation for your brain. Would you like some tips on how to integrate this into your day, especially when you're feeling overwhelmed?\n\nI understand how overwhelming deadlines can feel, especially when you're already dealing with burnout and exhaustion. Let's explore a few support options to help build your resilience and make decision-making feel less daunting. Here are three paths we can take:\n\n1. **Micro-Habit (Daily):** Implement a simple daily micro-habit, such as 10 minutes of breathwork, to help track your progress and introduce a calming routine into your day.\n2. **Weekly Session:** Consider joining a weekly live session with an expert who can provide personalized guidance tailored to your needs and challenges.\n3. **Activity Now:** If you're up for it, let's dive into a personalized activity right now to offer some immediate relief.\n\nWhich of these options speaks to you the most, or feels like the right place to start?",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 6}",
+      "timestamp": "2026-01-03T02:36:14.078773",
+      "created_at": "2026-01-03T02:36:14.078773"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "c519bcce-3ef7-4244-b125-be3ee7121794",
+      "role": "user",
+      "content": "Yes, I want to try micro-habits",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:36:45.179993",
+      "created_at": "2026-01-03T02:36:45.179993"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "a13d81b2-5924-4906-b6ef-2ae1a349f0ab",
+      "role": "assistant",
+      "content": "That's fantastic! Embracing micro-habits is a powerful yet manageable way to build resilience against stress and improve decision-making. Starting with just 10 minutes of breathwork each day can really help to center your thoughts and reduce overwhelm. How about we kick off with a simple breathing exercise you can do anytime you feel the deadlines looming? It's a practical step to integrate calm into your day and track your progress. 🍃",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 5}",
+      "timestamp": "2026-01-03T02:36:45.489677",
+      "created_at": "2026-01-03T02:36:45.489677"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "cdc7764a-ce8b-4048-ab68-74c10c24fcf7",
+      "role": "user",
+      "content": "I can't manage my time effectively",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:37:14.285870",
+      "created_at": "2026-01-03T02:37:14.285870"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "282ddc30-3f13-40c3-b04e-f5fa6871d650",
+      "role": "assistant",
+      "content": "I'm here to help you. Let's work through this together.",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-03T02:37:14.658411",
+      "created_at": "2026-01-03T02:37:14.658411"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "a9f3a239-0f1b-4b1d-99f9-bdc7793dbb8b",
+      "role": "user",
+      "content": "I've lost motivation to work",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:37:41.517791",
+      "created_at": "2026-01-03T02:37:41.517791"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "1b624132-7260-4d24-b328-f94d885fdaf6",
+      "role": "assistant",
+      "content": "It sounds like managing your time effectively is a big hurdle right now, making those micro-habits feel out of reach. Let's simplify even further by focusing on one small step: setting a specific, non-negotiable 5-minute window each day for your breathwork. Think of it as an appointment with yourself that you can't miss. How does choosing a time when you're least likely to be interrupted, perhaps first thing in the morning or right before bed, sound to you? This can be our starting point to gently steer you towards better time management and stress reduction, creating a ripple effect in your daily routine.",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 5}",
+      "timestamp": "2026-01-03T02:37:41.854027",
+      "created_at": "2026-01-03T02:37:41.854027"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "d7938abd-f72b-4954-a626-17c23e102a0d",
+      "role": "user",
+      "content": "I need help with stress management",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:38:41.730885",
+      "created_at": "2026-01-03T02:38:41.730885"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "7771cd8c-759b-45d2-bcc2-a3df1e38f11d",
+      "role": "assistant",
+      "content": "I can see that finding motivation and managing your time are big challenges for you right now, making stress feel even more overwhelming. Why not start with something small but impactful, like dedicating just 5 minutes each morning or evening to breathwork? This simple practice can be a beacon in your day, a fixed point you can rely on. It’s a small commitment with big potential benefits for both your stress levels and your ability to manage time by creating structured, predictable moments in your day. How does setting this small, manageable goal sound to you?\n\nUnderstanding the challenges you're facing with stress management, time efficiency, and finding motivation, we've curated three support options designed to meet you right where you are. Each option is crafted to help build resilience, enhance your well-being, and bring a sense of control back into your life—with varying degrees of engagement to suit your current capacity. Here's what we can offer:\n\n1. **Micro-Habit (Daily):** Start small by adding a daily micro-habit, such as 10 minutes of breathwork. This is a great way to track your progress and incorporate mindfulness into your day.\n2. **Weekly Session:** Enhance your journey by joining a weekly live session with an expert. This personalized guidance can offer tailored strategies for managing stress more effectively.\n3. **Activity Now:** If you're in need of immediate relief, try a personalized activity right now. It's a quick way to experience the benefits of focused, mindful action.\n\nWhich of these options feels like the right fit for you",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 5}",
+      "timestamp": "2026-01-03T02:38:42.024809",
+      "created_at": "2026-01-03T02:38:42.024809"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "462e8362-7986-46b6-8165-d86df91af7e3",
+      "role": "user",
+      "content": "I've been experiencing a lot of stress lately because of multiple deadlines at work, and my team is also struggling with communication which makes everything harder. I can't seem to focus on anything and I feel like I'm burning out. What should I do?",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:39:44.086498",
+      "created_at": "2026-01-03T02:39:44.086498"
+    },
+    {
+      "user_id": "user1",
+      "message_id": "bf4f35b4-ff12-475f-bd20-2ef898611f4a",
+      "role": "assistant",
+      "content": "It sounds like you're navigating a tough situation with work deadlines and team communication challenges, leading to stress and burnout feelings. To help manage this, how about we introduce a small but powerful step? Starting tomorrow, let's integrate a 10-minute daily relaxation technique that can fit into your schedule—maybe a brief mindfulness exercise or guided meditation to help clear your mind and improve focus. This could also serve as a positive example for your team, potentially opening up a conversation about effective stress management techniques. How does that sound as a first step towards managing the stress and improving team dynamics?\n\nI understand how overwhelming it can feel when stress and deadlines pile up, affecting both your focus and team dynamics. To help navigate through these challenging times, we've put together a few support options tailored specifically to your needs and varying levels of engagement. Let's take a closer look at what each option entails and see which one resonates with you the most. Which of these would you like to start with?",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 6}",
+      "timestamp": "2026-01-03T02:39:44.416225",
+      "created_at": "2026-01-03T02:39:44.416225"
+    },
+    {
+      "user_id": "test_user_1",
+      "message_id": "7f664c06-52ea-402b-8b7f-24c7a9f5e63f",
+      "role": "user",
+      "content": "I'm feeling stressed",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"stressed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T02:59:39.492730",
+      "created_at": "2026-01-03T02:59:39.492730"
+    },
+    {
+      "user_id": "test_user_1",
+      "message_id": "ba1a35de-dad6-4f6f-a92f-f3ada4e1f809",
+      "role": "assistant",
+      "content": "I'm truly sorry to hear that you're feeling stressed. It sounds like you're under a lot of pressure, perhaps even pushing yourself harder than usual to cope. Remember, it's okay to take a step back and breathe – resilience isn't just about enduring stress, but also knowing when to give yourself a moment of rest and care. How can we work together to find a healthier balance for you?",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 2}",
+      "timestamp": "2026-01-03T02:59:39.513239",
+      "created_at": "2026-01-03T02:59:39.513239"
+    },
+    {
+      "user_id": "test_user_1",
+      "message_id": "c113dea4-b7b5-4e39-8f2c-a9325836e8e8",
+      "role": "user",
+      "content": "Hello, I need help",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"stressed\", \"keywords\": []}",
+      "timestamp": "2026-01-03T03:12:36.711712",
+      "created_at": "2026-01-03T03:12:36.711712"
+    },
+    {
+      "user_id": "test_user_1",
+      "message_id": "eb70b0ba-7d6a-43b6-815a-057b414fbe90",
+      "role": "assistant",
+      "content": "Hello! I'm here to help you navigate through this stress. Considering your focus on resilience, how about we explore a simple and personalized step today? We could try a 5-minute guided meditation designed specifically to enhance resilience and provide immediate stress relief. It's a small, manageable start that fits into your day easily. Would you be interested in giving it a go, or is there another way you'd prefer to begin addressing your stress?\n\nI'm glad you reached out, and I'm here to support you in finding that healthier balance. We have a few options to help manage stress and build resilience. Each is designed to fit into your life in a way that feels supportive and doable. Here they are:\n\n1. **Micro-Habit (Daily):** How about starting a daily micro-habit like 10 minutes of breathwork? It's a simple way to track your progress and bring a moment of calm into each day.\n2. **Weekly Session:** Joining a weekly live expert session could offer you personalized guidance and support. It's a great way to get insights tailored just for you.\n3. **Activity Now:** If you're up for it, try a personalized activity right now. It's a direct way to take a positive step and feel a sense of achievement.\n\nWhich of these options resonates with you the most? Would you like to start with one today?",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 6}",
+      "timestamp": "2026-01-03T03:12:36.728727",
+      "created_at": "2026-01-03T03:12:36.728727"
+    },
+    {
+      "user_id": "test_user",
+      "message_id": "185aef71-3d9b-4ab2-b5e0-5101c17ac322",
+      "role": "user",
+      "content": "i am feeling stressed about multiple project",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"stressed\", \"keywords\": []}",
+      "timestamp": "2026-01-04T00:59:19.882876",
+      "created_at": "2026-01-04T00:59:19.882876"
+    },
+    {
+      "user_id": "test_user",
+      "message_id": "5ad04477-5404-4635-8476-05c6681b5cf2",
+      "role": "assistant",
+      "content": "I'm here to help you. Let's work through this together.",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T00:59:19.918687",
+      "created_at": "2026-01-04T00:59:19.918687"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "7b9010c9-c485-4873-aab4-1f4c71b064b2",
+      "role": "assistant",
+      "content": "That's wonderful! By accepting this micro-habit, you're taking a positive step towards enhancing your mental wellness. Remember, small changes can lead to significant impacts over time. Keep up the great work!",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:03:50.653540",
+      "created_at": "2026-01-04T01:03:50.653540"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "b2da3fc8-410e-4d30-b9b3-86fe3875de94",
+      "role": "user",
+      "content": "Button clicked: accept_weekly_session",
+      "metadata": "{\"button_action\": \"accept_weekly_session\", \"button_value\": \"scheduled\", \"zone\": \"resilience\", \"activity_url\": \"scheduled\"}",
+      "timestamp": "2026-01-04T01:03:57.073418",
+      "created_at": "2026-01-04T01:03:57.073418"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "fcd80126-552a-45da-8018-716ef6fa2713",
+      "role": "user",
+      "content": "Button clicked: accept_weekly_session",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:04:05.014496",
+      "created_at": "2026-01-04T01:04:05.014496"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "4c2bc2da-fb15-458d-91e3-1b6ac43280d8",
+      "role": "assistant",
+      "content": "Thank you for accepting the weekly session invitation! It's a brave step towards nurturing your mental wellness, and I'm here to support you through this journey. Let's work together to make each session meaningful and beneficial for you.",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:04:05.600800",
+      "created_at": "2026-01-04T01:04:05.600800"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "3a887450-c376-4fbf-a1d9-851e5e9a0336",
+      "role": "user",
+      "content": "Hello",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:35:59.840517",
+      "created_at": "2026-01-04T01:35:59.840517"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "e5a85829-7131-4155-a95b-5c806e7be5fb",
+      "role": "assistant",
+      "content": "Hello! It's really good to see you reaching out. How are you feeling today, and is there anything particular on your mind that you'd like to share or talk about? I'm here for you.",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:36:00.159695",
+      "created_at": "2026-01-04T01:36:00.159695"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "fa250ce9-a556-4d5d-817d-399e6ab71f00",
+      "role": "user",
+      "content": "hi",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:36:03.736053",
+      "created_at": "2026-01-04T01:36:03.736053"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "40f3c667-15a1-4a34-ab24-3f60e1ea5b34",
+      "role": "assistant",
+      "content": "Hello! It's great to hear from you. How are you feeling today? Remember, I'm here to listen and support you in any way I can.",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:36:04.043032",
+      "created_at": "2026-01-04T01:36:04.043032"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "a35f726c-e013-4256-a32c-60f91cf3b801",
+      "role": "user",
+      "content": "how are you",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"mood\": \"neutral\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:36:25.391403",
+      "created_at": "2026-01-04T01:36:25.391403"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "d5364fcd-9b8c-4790-8787-b11d1d6f0db5",
+      "role": "assistant",
+      "content": "Thank you so much for asking! It really means a lot to me. How about you? How are you feeling today?",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:36:25.702970",
+      "created_at": "2026-01-04T01:36:25.702970"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "4230170f-edba-4e00-8905-2668e0c42c83",
+      "role": "user",
+      "content": "i am feeling stressed about my project deadlines",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"stressed\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:37:14.240912",
+      "created_at": "2026-01-04T01:37:14.240912"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "94684020-0f27-42d3-9dba-250c7ca7be17",
+      "role": "assistant",
+      "content": "I'm really sorry to hear that you're feeling stressed about your project deadlines. It sounds incredibly overwhelming. Remember, it's okay to take short breaks to breathe and regroup; it can really help manage the stress and improve your focus.",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:37:14.572761",
+      "created_at": "2026-01-04T01:37:14.572761"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "61df9ea1-eeee-4cef-9419-299726022416",
+      "role": "user",
+      "content": "but my team is very very worst performance ..give lot of the problem in multiple project ...what i will do in single person'",
+      "metadata": "{\"intent_id\": \"team_collaboration\", \"zone\": \"synergy\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:38:17.709177",
+      "created_at": "2026-01-04T01:38:17.709177"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "01b0c2a3-9264-4cd6-8f43-6ac7dcff2601",
+      "role": "assistant",
+      "content": "I'm truly sorry to hear about the challenges you're facing with your team's performance; it sounds really tough, especially when you're feeling the weight of multiple projects on your shoulders. It might be helpful to initiate a small, focused meeting where you can openly discuss these challenges and brainstorm potential solutions together. Additionally, setting aside some time for a team-building activity could greatly improve communication and morale. How does that sound for a starting point? Remember, every big change begins with a single, small step.",
+      "metadata": "{\"intent_id\": \"team_collaboration\", \"zone\": \"synergy\", \"variation_number\": 6}",
+      "timestamp": "2026-01-04T01:38:18.034740",
+      "created_at": "2026-01-04T01:38:18.034740"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "c3857063-a507-4c88-94fb-ce2c14ed583e",
+      "role": "user",
+      "content": "Button clicked: accept_micro_habit",
+      "metadata": "{\"button_action\": \"accept_micro_habit\", \"button_value\": \"habitual\", \"zone\": \"synergy\", \"activity_url\": \"habitual\"}",
+      "timestamp": "2026-01-04T01:38:22.803568",
+      "created_at": "2026-01-04T01:38:22.803568"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "70e330a3-3470-420e-aa61-1d2be1957d6b",
+      "role": "user",
+      "content": "Button clicked: accept_micro_habit",
+      "metadata": "{\"intent_id\": \"team_collaboration\", \"zone\": \"synergy\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:38:32.945027",
+      "created_at": "2026-01-04T01:38:32.945027"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "ea684b87-e14d-4c8d-85bf-ee54145aa15e",
+      "role": "assistant",
+      "content": "That's wonderful! Taking a small step by accepting a micro habit is a positive move towards your well-being. I'm here to support you on this journey, so let's make this a meaningful and enriching experience together.",
+      "metadata": "{\"intent_id\": \"team_collaboration\", \"zone\": \"synergy\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:38:33.250541",
+      "created_at": "2026-01-04T01:38:33.250541"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "98deec48-1dd9-4d29-8c3e-76b41efc2891",
+      "role": "user",
+      "content": "Button clicked: accept_weekly_session",
+      "metadata": "{\"button_action\": \"accept_weekly_session\", \"button_value\": \"scheduled\", \"zone\": \"synergy\", \"activity_url\": \"scheduled\"}",
+      "timestamp": "2026-01-04T01:38:46.020968",
+      "created_at": "2026-01-04T01:38:46.020968"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "d350b5bd-e22f-4b58-b166-672b55dda847",
+      "role": "user",
+      "content": "Button clicked: accept_weekly_session",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-04T01:38:54.073855",
+      "created_at": "2026-01-04T01:38:54.073855"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "message_id": "715424c3-6401-4319-acbc-57d27561eef0",
+      "role": "assistant",
+      "content": "Thank you for accepting the weekly session! It's a positive step towards nurturing your mental wellness. Remember, I'm here to support you through this journey, every step of the way.",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T01:38:54.485409",
+      "created_at": "2026-01-04T01:38:54.485409"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "b0d6e1cd-0b4f-451f-b112-28dbb7694db6",
+      "role": "assistant",
+      "content": "That's fantastic! By choosing to accept a micro-habit, you're making a positive step towards enhancing your mental wellness. Remember, small changes can lead to big improvements over time. Keep up the great work!",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-04T02:09:12.304769",
+      "created_at": "2026-01-04T02:09:12.304769"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "f57ae8b6-853d-4275-89b0-f7bf56718e42",
+      "role": "user",
+      "content": "hi",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:02:18.051406",
+      "created_at": "2026-01-06T12:02:18.051406"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "cfdbdbb3-f0e5-485e-b8a3-63fd9fe44205",
+      "role": "assistant",
+      "content": "Hello! It's really great that you reached out today. How can I assist you or what would you like to talk about?",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:02:18.376614",
+      "created_at": "2026-01-06T12:02:18.376614"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "e0636435-1d06-417f-aff7-56aad366459d",
+      "role": "user",
+      "content": "i am so stress about my work",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"stressed\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:03:04.296043",
+      "created_at": "2026-01-06T12:03:04.296043"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "54f3e629-30e3-45ba-8819-99ed5bbffa09",
+      "role": "assistant",
+      "content": "I'm really sorry to hear that you're feeling this way about your work. It's important to recognize when you're under stress and to take steps to care for yourself. Let's explore some ways together to help ease your burden and find a bit of calm amid the chaos.",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:03:04.616798",
+      "created_at": "2026-01-06T12:03:04.616798"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "aad15c88-c553-43eb-b1a1-a9d3a8b1efb7",
+      "role": "user",
+      "content": "my manager totally waste fellow.... dont care about any thing",
+      "metadata": "{\"intent_id\": \"communication_effectiveness\", \"zone\": \"creativity\", \"mood\": \"frustrated\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:03:41.208273",
+      "created_at": "2026-01-06T12:03:41.208273"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "d3fc897b-05f2-4a57-9e8f-9c594bd57087",
+      "role": "assistant",
+      "content": "I'm really sorry to hear that you're dealing with such a challenging situation with your manager. It must be incredibly frustrating to feel like your concerns and efforts aren't being acknowledged or valued. How can I assist you further as you navigate through this?",
+      "metadata": "{\"intent_id\": \"communication_effectiveness\", \"zone\": \"creativity\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:03:41.513917",
+      "created_at": "2026-01-06T12:03:41.513917"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "33bda617-f4a6-4182-b0c2-c154c50940ee",
+      "role": "user",
+      "content": "what i will do",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"mood\": \"overwhelmed\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:04:12.842484",
+      "created_at": "2026-01-06T12:04:12.842484"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "7f3efa17-728c-49a7-828a-3a7a6cae228f",
+      "role": "assistant",
+      "content": "It sounds like you're feeling unsure about what steps to take next, and that's completely okay. You're not alone in feeling this way. Let's take a moment to breathe and think about what small action you might feel comfortable starting with. How does that sound?",
+      "metadata": "{\"intent_id\": \"stress_management_performance\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:04:13.177588",
+      "created_at": "2026-01-06T12:04:13.177588"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "7ec2bb25-5254-413d-9b93-ac1402aac850",
+      "role": "user",
+      "content": "now better",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"mood\": \"positive\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:04:52.064313",
+      "created_at": "2026-01-06T12:04:52.064313"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "1cb7fb70-8399-4abe-81a5-da2c6c77eb0e",
+      "role": "assistant",
+      "content": "I'm so glad to hear you're feeling better! If there's anything more I can do to support your journey, please don't hesitate to let me know. Take care!",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:04:52.382028",
+      "created_at": "2026-01-06T12:04:52.382028"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "afb59ff0-76c6-4f22-a2f9-6669d5b005ee",
+      "role": "user",
+      "content": "what i will do now ??",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"mood\": \"anxious\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:06:00.174597",
+      "created_at": "2026-01-06T12:06:00.174597"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "6ff22023-1436-449d-a3ea-5083aa932bd9",
+      "role": "assistant",
+      "content": "I'm really glad to hear you're feeling a bit better now. Since we're focusing on building your resilience, especially in handling the situation with your manager, how about we start with something small but powerful? A daily five-minute journaling session focused on positive encounters or feelings at work could be a great first step. It's a simple way to shift focus and find what's working well for you. Would you be open to giving that a try and sharing how it goes?\n\nI'm really glad to hear you're feeling a bit better. Taking that first step towards feeling more resilient can make a big difference. To keep building on that momentum, I've got a few support options we can explore together. Let's take a look and see if one of them feels right for you to start with:\n\n1. **Micro-Habit (Daily):** How about adding a daily micro-habit, like 10 minutes of breathwork, to help track your progress and stay grounded?\n2. **Weekly Session:** Joining a weekly live expert session could offer some personalized guidance and support tailored just for you.\n3. **Activity Now:** If you're up for it, we could try a personalized activity right now to help shift your perspective or mood even a bit more.\n\nWhich of these sounds like something you'd like to start with?",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"variation_number\": 5}",
+      "timestamp": "2026-01-06T12:06:00.477506",
+      "created_at": "2026-01-06T12:06:00.477506"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "4d609736-ec33-42ad-86ec-7bff1c642b32",
+      "role": "user",
+      "content": "Button clicked: accept_micro_habit",
+      "metadata": "{\"button_action\": \"accept_micro_habit\", \"button_value\": \"habitual\", \"zone\": \"resilience\", \"activity_url\": \"habitual\"}",
+      "timestamp": "2026-01-06T12:06:05.494580",
+      "created_at": "2026-01-06T12:06:05.494580"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "ddca0c85-6c33-404b-bfb3-72a59fe4f50e",
+      "role": "user",
+      "content": "Button clicked: accept_micro_habit",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:06:26.794806",
+      "created_at": "2026-01-06T12:06:26.794806"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "05f629fa-3b07-4d89-9da7-91f5ccbbd248",
+      "role": "assistant",
+      "content": "That's wonderful! Taking a step to incorporate a micro-habit into your routine is a positive move towards enhancing your well-being. Remember, every small change counts and contributes to a bigger difference in your life. Keep going!",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:06:27.116945",
+      "created_at": "2026-01-06T12:06:27.116945"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "4a8c5ee7-15c9-412d-b7ec-31b0e8bbd6da",
+      "role": "user",
+      "content": "then what i will do",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"mood\": \"motivated\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:06:50.853046",
+      "created_at": "2026-01-06T12:06:50.853046"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "2c0d3640-e1c1-499e-88d1-37bb19c06eea",
+      "role": "assistant",
+      "content": "It sounds like you're feeling uncertain right now, and that's completely okay. Let's take a moment to breathe and think about what small step you can take next. Remember, you're not alone, and together, we can figure out a way forward.",
+      "metadata": "{\"intent_id\": \"resilience_pressure\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:06:51.182493",
+      "created_at": "2026-01-06T12:06:51.182493"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "e1f31840-3134-40b9-bc32-4665573c95e1",
+      "role": "user",
+      "content": "bye",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"mood\": \"uncertain\", \"keywords\": []}",
+      "timestamp": "2026-01-06T12:07:12.690301",
+      "created_at": "2026-01-06T12:07:12.690301"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "message_id": "5a646a42-1824-4914-8155-bff4226896cd",
+      "role": "assistant",
+      "content": "Of course, if you feel this is the right moment to step away, please take care. Remember, I'm here whenever you need support or just want to talk. Take good care of yourself, and goodbye for now.",
+      "metadata": "{\"intent_id\": \"greeting\", \"zone\": \"resilience\", \"variation_number\": 1}",
+      "timestamp": "2026-01-06T12:07:13.034896",
+      "created_at": "2026-01-06T12:07:13.034896"
+    }
+  ],
+  "user_profiles": [
+    {
+      "user_id": "user1",
+      "profile_key": "zone_preferences",
+      "profile_value": "{\"resilience\": 18, \"creativity\": 2, \"focus\": 0, \"synergy\": 0}",
+      "updated_at": "2026-01-03T02:39:44.750283"
+    },
+    {
+      "user_id": "test_user_1",
+      "profile_key": "zone_preferences",
+      "profile_value": "{\"resilience\": 4, \"creativity\": 0, \"focus\": 0, \"synergy\": 0}",
+      "updated_at": "2026-01-03T03:12:36.743024"
+    },
+    {
+      "user_id": "test_user",
+      "profile_key": "zone_preferences",
+      "profile_value": "{\"resilience\": 2, \"creativity\": 0, \"focus\": 0, \"synergy\": 0}",
+      "updated_at": "2026-01-04T00:59:19.947443"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "profile_key": "zone_preferences",
+      "profile_value": "{\"resilience\": 14, \"creativity\": 0, \"focus\": 0, \"synergy\": 6}",
+      "updated_at": "2026-01-04T01:38:54.980866"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "profile_key": "zone_preferences",
+      "profile_value": "{\"resilience\": 18, \"creativity\": 2, \"focus\": 0, \"synergy\": 0}",
+      "updated_at": "2026-01-06T12:07:13.389359"
+    }
+  ],
+  "nudges": [],
+  "user_schedules": [],
+  "users": [
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "email": "muthusingam539@gmail.com",
+      "password_hash": "$2b$12$eaecH5pWMdInFDj4oROV6eEVcwZeVRQ8jHs0gP2vom1hZpXgFBKxi",
+      "name": "singam",
+      "role": "team_lead",
+      "team_id": "",
+      "created_at": "2026-01-04T02:04:18.943126",
+      "last_login": "2026-01-06T12:01:40.946310"
+    }
+  ],
+  "teams": [],
+  "activities": [],
+  "behaviors": [],
+  "habits": [
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "habit_id": "55ef2790-985e-4fc7-9769-6537ea33600b",
+      "name": "10 min breathwork",
+      "frequency": "daily",
+      "current_streak": 0,
+      "total_completions": 0,
+      "completion_dates": [],
+      "created_at": "2026-01-04T00:41:51.774809"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "habit_id": "fa6de7ee-2836-4628-8160-a7e49231ff9d",
+      "name": "10 min breathwork",
+      "frequency": "daily",
+      "current_streak": 0,
+      "total_completions": 0,
+      "completion_dates": [],
+      "created_at": "2026-01-04T01:03:43.481155"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "habit_id": "48a33d4b-6436-4824-99c9-9d861be52dc4",
+      "name": "10 min team reflection",
+      "frequency": "daily",
+      "current_streak": 0,
+      "total_completions": 0,
+      "completion_dates": [],
+      "created_at": "2026-01-04T01:38:23.121454"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "habit_id": "a2d9f1bc-8bc9-4526-a706-3a3572894a61",
+      "name": "10 min breathwork",
+      "frequency": "daily",
+      "current_streak": 0,
+      "total_completions": 0,
+      "completion_dates": [],
+      "created_at": "2026-01-04T02:07:58.989750"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "habit_id": "c278037b-4a83-4b63-afe1-29f084b2aff2",
+      "name": "10 min breathwork",
+      "frequency": "daily",
+      "current_streak": 0,
+      "total_completions": 0,
+      "completion_dates": [],
+      "created_at": "2026-01-04T02:09:04.172625"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "habit_id": "def9e274-9826-4645-93fb-ad3930ab77bf",
+      "name": "10 min breathwork",
+      "frequency": "daily",
+      "current_streak": 0,
+      "total_completions": 0,
+      "completion_dates": [],
+      "created_at": "2026-01-06T12:06:05.828621"
+    }
+  ],
+  "calendar_events": [
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "event_id": "5fc2bebb-eba8-4f06-9420-d7f4bc024cfa",
+      "title": "Weekly Wellness Session",
+      "description": "Weekly check-in and wellness session",
+      "start_time": "2026-01-05T10:00:00",
+      "end_time": "2026-01-05T11:00:00",
+      "frequency": "weekly",
+      "google_calendar_id": "",
+      "created_at": "2026-01-04T01:03:57.595439",
+      "updated_at": "2026-01-04T01:03:57.595439"
+    },
+    {
+      "user_id": "e78b6297-8e84-4bee-832d-0039b7cd185f",
+      "event_id": "79eb5d7b-d32d-4645-a819-823e32d04b91",
+      "title": "Weekly Wellness Session",
+      "description": "Weekly check-in and wellness session",
+      "start_time": "2026-01-05T10:00:00",
+      "end_time": "2026-01-05T11:00:00",
+      "frequency": "weekly",
+      "google_calendar_id": "",
+      "created_at": "2026-01-04T01:38:46.351055",
+      "updated_at": "2026-01-04T01:38:46.351055"
+    },
+    {
+      "user_id": "3956e1af-94d7-4a6c-9517-983534806c8d",
+      "event_id": "397128ad-e52b-40ea-8469-11aa869b9b30",
+      "title": "Weekly Wellness Session",
+      "description": "Weekly check-in and wellness session",
+      "start_time": "2026-01-05T10:00:00",
+      "end_time": "2026-01-05T11:00:00",
+      "frequency": "weekly",
+      "google_calendar_id": "",
+      "created_at": "2026-01-04T02:08:05.885070",
+      "updated_at": "2026-01-04T02:08:05.885070"
+    }
+  ],
+  "google_credentials": []
+}

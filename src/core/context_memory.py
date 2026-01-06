@@ -1,12 +1,13 @@
-"""Context memory system for maintaining conversation history using LanceDB."""
+"""Context memory system for maintaining conversation history using JSON storage."""
 from typing import List, Dict, Optional, Any
 from datetime import datetime
 import uuid
-from src.storage.lancedb_storage import LanceDBStorage
+import json
+from src.storage.json_storage import JSONStorage
 from src.config.config import Config
 
 class ContextMemory:
-    """Manages conversation context and history using LanceDB."""
+    """Manages conversation context and history using JSON storage."""
     
     def __init__(self, user_id: str = "default", max_history: int = None):
         """
@@ -18,11 +19,11 @@ class ContextMemory:
         """
         self.user_id = user_id
         self.max_history = max_history or Config.MAX_CONTEXT_HISTORY
-        self.storage = LanceDBStorage(Config.LANCEDB_PATH)
+        self.storage = JSONStorage(Config.JSON_STORAGE_PATH)
         self._load_memory()
     
     def _load_memory(self):
-        """Load conversation history from LanceDB."""
+        """Load conversation history from JSON storage."""
         # History is loaded on-demand, not stored in memory
         pass
     
@@ -55,14 +56,19 @@ class ContextMemory:
             # Clear all and re-add recent ones
             self.storage.clear_messages(self.user_id)
             for msg in recent_messages:
-                msg_id = str(uuid.uuid4())
+                msg_id = msg.get("message_id", str(uuid.uuid4()))
+                # Parse metadata if it's a string
+                try:
+                    metadata = json.loads(msg.get("metadata", "{}")) if isinstance(msg.get("metadata"), str) else msg.get("metadata", {})
+                except:
+                    metadata = {}
                 self.storage.add_message(
                     user_id=self.user_id,
                     message_id=msg_id,
-                    role=msg["role"],
-                    content=msg["content"],
-                    metadata=msg.get("metadata", {}),
-                    timestamp=msg["timestamp"]
+                    role=msg.get("role"),
+                    content=msg.get("content"),
+                    metadata=metadata,
+                    timestamp=msg.get("timestamp")
                 )
     
     def get_recent_history(self, n: int = None) -> List[Dict]:
@@ -76,15 +82,30 @@ class ContextMemory:
             List of recent messages
         """
         n = n or self.max_history
-        messages = self.storage.get_messages(self.user_id, limit=n, order_by="desc")
-        # Reverse to get chronological order (oldest first)
-        return list(reversed(messages))
+        messages = self.storage.get_messages(self.user_id, limit=n)
+        # Parse metadata for each message and ensure role is present
+        for msg in messages:
+            if isinstance(msg.get("metadata"), str):
+                try:
+                    msg["metadata"] = json.loads(msg["metadata"])
+                except:
+                    msg["metadata"] = {}
+            # Ensure role field exists (for compatibility)
+            if "role" not in msg:
+                msg["role"] = "user" if "user" in str(msg.get("content", "")).lower() else "assistant"
+        return messages
     
     def get_full_history(self) -> List[Dict]:
         """Get full conversation history."""
-        messages = self.storage.get_messages(self.user_id, limit=None, order_by="desc")
-        # Reverse to get chronological order (oldest first)
-        return list(reversed(messages))
+        messages = self.storage.get_messages(self.user_id, limit=None)
+        # Parse metadata for each message
+        for msg in messages:
+            if isinstance(msg.get("metadata"), str):
+                try:
+                    msg["metadata"] = json.loads(msg["metadata"])
+                except:
+                    msg["metadata"] = {}
+        return messages
     
     def update_user_profile(self, key: str, value: Any):
         """
@@ -148,8 +169,15 @@ class ContextMemory:
         
         messages = self.storage.get_messages(self.user_id, limit=None)
         for msg in messages:
+            # Parse metadata if it's a string
             metadata = msg.get('metadata', {})
-            zone = metadata.get('zone')
+            if isinstance(metadata, str):
+                try:
+                    metadata = json.loads(metadata)
+                except:
+                    metadata = {}
+            
+            zone = metadata.get('zone') if isinstance(metadata, dict) else None
             if zone and zone in zone_counts:
                 zone_counts[zone] += 1
         

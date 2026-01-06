@@ -11,6 +11,15 @@ class Config:
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
     OPENAI_MODEL = "gpt-4-turbo-preview"  # Can be changed to gpt-3.5-turbo for cost savings
     
+    # Google Calendar OAuth Configuration
+    GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
+    GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
+    GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "http://localhost:7005/auth/google/callback")
+    GOOGLE_SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
+    
+    # Check if Google Calendar is configured (optional - won't break if not set)
+    GOOGLE_CALENDAR_ENABLED = bool(GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET)
+    
     # Excel File Configuration
     PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     # Check multiple possible locations for the Excel file
@@ -31,14 +40,15 @@ class Config:
     # Application URLs
     MIND_GYM_BASE_URL = os.getenv("MIND_GYM_BASE_URL", "https://mindgym.example.com")
     MIND_N_APP_BASE_URL = os.getenv("MIND_N_APP_BASE_URL", "https://mindn.example.com")
+    FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")  # React dev server URL
     
     # Chatbot Settings
     MAX_CONTEXT_HISTORY = 20  # Number of previous messages to keep in context
     TEMPERATURE = 0.7  # LLM temperature for response generation
     MIN_CONVERSATIONS_BEFORE_LINK = 3  # Minimum conversations before suggesting link
     
-    # LanceDB Configuration
-    LANCEDB_PATH = os.getenv("LANCEDB_PATH", os.path.join(PROJECT_ROOT, "data", "lancedb_data"))
+    # JSON Storage Configuration (replaces LanceDB)
+    JSON_STORAGE_PATH = os.getenv("JSON_STORAGE_PATH", os.path.join(PROJECT_ROOT, "data", "chatbot_data.json"))
     
     # Safety Keywords (for safety monitoring)
     SAFETY_KEYWORDS = [

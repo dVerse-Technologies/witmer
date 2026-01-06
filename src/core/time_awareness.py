@@ -1,12 +1,12 @@
-"""Time awareness and proactive nudge system using LanceDB."""
+"""Time awareness and proactive nudge system using JSON storage."""
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
-from src.storage.lancedb_storage import LanceDBStorage
+from src.storage.json_storage import JSONStorage
 from src.config.config import Config
 import uuid
 
 class TimeAwareness:
-    """Manages time-aware features and proactive nudges using LanceDB."""
+    """Manages time-aware features and proactive nudges using JSON storage."""
     
     def __init__(self, user_id: str = "default"):
         """
@@ -16,7 +16,7 @@ class TimeAwareness:
             user_id: Unique identifier for the user
         """
         self.user_id = user_id
-        self.storage = LanceDBStorage(Config.LANCEDB_PATH)
+        self.storage = JSONStorage(Config.JSON_STORAGE_PATH)
     
     def get_time_context(self) -> Dict[str, Any]:
         """

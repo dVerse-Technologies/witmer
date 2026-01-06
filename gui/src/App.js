@@ -6,9 +6,11 @@ import ProfileModal from './components/ProfileModal';
 import AuthModal from './components/AuthModal';
 import AdminPanel from './components/AdminPanel';
 import TrackingPanel from './components/TrackingPanel';
+import Calendar from './components/Calendar';
+import TeamAdminPanel from './components/TeamAdminPanel';
 
-// Use relative URL in development (proxied), or full URL if needed
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:7005';
+// Use full URL - CORS is configured on backend to allow localhost:3000
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 function App() {
   const [messages, setMessages] = useState([]);
@@ -19,8 +21,21 @@ function App() {
   const [authModalOpen, setAuthModalOpen] = useState(true);
   const [adminPanelOpen, setAdminPanelOpen] = useState(false);
   const [trackingPanelOpen, setTrackingPanelOpen] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [teamAdminPanelOpen, setTeamAdminPanelOpen] = useState(false);
   const [userRole, setUserRole] = useState('user');
   const [userToken, setUserToken] = useState(null);
+  // User data from chat endpoint (single source of truth)
+  const [userData, setUserData] = useState({
+    activities: [],
+    habits: [],
+    calendarEvents: [],
+    userProfile: {},
+    zonePreferences: {},
+    conversationHistory: [],
+    insights: null,
+    google_calendar_connected: false
+  });
   const messagesEndRef = useRef(null);
   const chatContainerRef = useRef(null);
 
@@ -49,31 +64,92 @@ function App() {
 
   useEffect(() => {
     if (isAuthenticated && currentUserId) {
-      loadConversationHistory();
+      // Load initial data by sending a greeting message
+      loadInitialData();
+    }
+    
+    // Check for Google OAuth callback
+    const urlParams = new URLSearchParams(window.location.search);
+    const googleAuth = urlParams.get('google_auth');
+    if (googleAuth === 'success') {
+      alert('Google Calendar connected successfully!');
+      // Clean up URL
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } else if (googleAuth === 'error') {
+      const message = urlParams.get('message') || 'Failed to connect Google Calendar';
+      alert(`Error: ${message}`);
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
   }, [currentUserId, isAuthenticated]);
 
-  const loadConversationHistory = async () => {
+  const loadInitialData = async () => {
+    // Send a greeting to get all user data from chat endpoint
     try {
-      const response = await fetch(`${API_BASE_URL}/history/${currentUserId}`);
+      const headers = {
+        'Content-Type': 'application/json'
+      };
+      if (userToken) {
+        headers['Authorization'] = `Bearer ${userToken}`;
+      }
+
+      const response = await fetch(`${API_BASE_URL}/chat`, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({
+          message: "Hello",
+          user_id: currentUserId
+        })
+      });
+
       if (response.ok) {
         const data = await response.json();
-        if (data.messages && data.messages.length > 0) {
-          const formattedMessages = data.messages.map(msg => ({
+        // Update user data from chat response
+        updateUserDataFromChatResponse(data);
+        
+        // Load conversation history from the response
+        if (data.conversation_history && data.conversation_history.length > 0) {
+          const formattedMessages = data.conversation_history.map(msg => ({
             role: msg.role || 'bot',
             content: msg.content || '',
-            timestamp: msg.timestamp || new Date().toISOString()
+            timestamp: msg.timestamp || new Date().toISOString(),
+            metadata: typeof msg.metadata === 'string' ? JSON.parse(msg.metadata || '{}') : (msg.metadata || {})
           }));
           setMessages(formattedMessages);
         }
       }
     } catch (error) {
-      console.error('Error loading history:', error);
+      console.error('Error loading initial data:', error);
     }
+  };
+
+  const updateUserDataFromChatResponse = (data) => {
+    // Update all user data from chat endpoint response
+    setUserData({
+      activities: data.activities || [],
+      habits: data.habits || [],
+      calendarEvents: data.calendar_events || [],
+      userProfile: data.user_profile || {},
+      zonePreferences: data.zone_preferences || {},
+      conversationHistory: data.conversation_history || [],
+      insights: data.insights || null,
+      google_calendar_connected: data.google_calendar_connected || false
+    });
   };
 
   const sendMessage = async (messageText) => {
     if (!messageText.trim() || isLoading) return;
+
+    // Ensure we have a user_id
+    if (!currentUserId) {
+      const errorMessage = {
+        role: 'bot',
+        content: 'Please sign in first to use the chatbot.',
+        timestamp: new Date().toISOString(),
+        isError: true
+      };
+      setMessages(prev => [...prev, errorMessage]);
+      return;
+    }
 
     // Add user message immediately
     const userMessage = {
@@ -85,23 +161,34 @@ function App() {
     setIsLoading(true);
 
     try {
+      // Build headers
+      const headers = {
+        'Content-Type': 'application/json'
+      };
+      
+      // Add authorization header only if token exists
+      if (userToken) {
+        headers['Authorization'] = `Bearer ${userToken}`;
+      }
+
       const response = await fetch(`${API_BASE_URL}/chat`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${userToken}`
-        },
+        headers: headers,
         body: JSON.stringify({
           message: messageText,
-          user_id: currentUserId
+          user_id: currentUserId || 'default'
         })
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
       }
 
       const data = await response.json();
+      
+      // Update user data from chat response (single source of truth)
+      updateUserDataFromChatResponse(data);
       
       // Add bot response
       const botMessage = {
@@ -113,23 +200,29 @@ function App() {
           mood: data.mood,
           stage: data.conversation_stage,
           linkUrl: data.link_url,
-          linkType: data.link_type
+          linkType: data.link_type,
+          actionButtons: data.action_buttons,
+          activityUrl: data.activity_url
         }
       };
       setMessages(prev => [...prev, botMessage]);
 
-      // Track activity
-      trackActivity('message_sent', {
-        zone: data.zone,
-        mood: data.mood,
-        message_length: messageText.length
-      });
-
     } catch (error) {
       console.error('Error sending message:', error);
+      
+      // Provide more helpful error messages
+      let errorContent = 'Sorry, I encountered an error. ';
+      if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+        errorContent += 'Unable to connect to the server. Please make sure the backend server is running on http://localhost:8000';
+      } else if (error.message.includes('401') || error.message.includes('403')) {
+        errorContent += 'Authentication error. Please sign in again.';
+      } else {
+        errorContent += error.message;
+      }
+      
       const errorMessage = {
         role: 'bot',
-        content: `Sorry, I encountered an error: ${error.message}`,
+        content: errorContent,
         timestamp: new Date().toISOString(),
         isError: true
       };
@@ -154,33 +247,12 @@ function App() {
 
       if (response.ok) {
         setMessages([]);
-        trackActivity('chat_cleared', {});
+        // Reload data from chat endpoint
+        loadInitialData();
       }
     } catch (error) {
       console.error('Error clearing chat:', error);
       alert('Failed to clear chat history');
-    }
-  };
-
-  const trackActivity = async (activityType, metadata) => {
-    if (!currentUserId || !isAuthenticated) return;
-    
-    try {
-      await fetch(`${API_BASE_URL}/tracking/activity`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${userToken}`
-        },
-        body: JSON.stringify({
-          user_id: currentUserId,
-          activity_type: activityType,
-          metadata: metadata,
-          timestamp: new Date().toISOString()
-        })
-      });
-    } catch (error) {
-      console.error('Error tracking activity:', error);
     }
   };
 
@@ -213,6 +285,80 @@ function App() {
     setProfileModalOpen(false);
   };
 
+  const handleButtonClick = async (button, message) => {
+    if (!currentUserId) return;
+
+    try {
+      setIsLoading(true);
+
+      // Prepare headers
+      const headers = {
+        'Content-Type': 'application/json'
+      };
+      
+      // Add authorization header only if token exists
+      if (userToken) {
+        headers['Authorization'] = `Bearer ${userToken}`;
+      }
+
+      // Send button action to backend
+      const response = await fetch(`${API_BASE_URL}/chat/button-action`, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({
+          user_id: currentUserId,
+          button_action: button.action,
+          button_value: button.value,
+          zone: message.metadata?.zone,
+          activity_url: message.metadata?.activityUrl || button.value
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      // Update user data from chat response
+      updateUserDataFromChatResponse(data);
+
+      // Add bot response
+      const botMessage = {
+        role: 'bot',
+        content: data.response,
+        timestamp: new Date().toISOString(),
+        metadata: {
+          zone: data.zone,
+          mood: data.mood,
+          stage: data.conversation_stage,
+          linkUrl: data.link_url,
+          linkType: data.link_type,
+          actionButtons: data.action_buttons,
+          activityUrl: data.activity_url
+        }
+      };
+      setMessages(prev => [...prev, botMessage]);
+
+      // If redirecting to activity, open in new tab
+      if (button.action === 'redirect_to_activity' && button.value) {
+        window.open(button.value, '_blank');
+      }
+
+    } catch (error) {
+      console.error('Error handling button click:', error);
+      const errorMessage = {
+        role: 'bot',
+        content: `Sorry, I encountered an error: ${error.message}`,
+        timestamp: new Date().toISOString(),
+        isError: true
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="app">
       {/* Header */}
@@ -230,8 +376,20 @@ function App() {
               <>
                 <button 
                   className="icon-btn" 
+                  onClick={() => setCalendarOpen(!calendarOpen)}
+                  title="Calendar & Events"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </button>
+                <button 
+                  className="icon-btn" 
                   onClick={() => setTrackingPanelOpen(!trackingPanelOpen)}
-                  title="Tracking & Analytics"
+                  title="Your Zone"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="18" y1="20" x2="18" y2="10"></line>
@@ -250,6 +408,20 @@ function App() {
                       <rect x="14" y="3" width="7" height="7"></rect>
                       <rect x="14" y="14" width="7" height="7"></rect>
                       <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                  </button>
+                )}
+                {(userRole === 'ceo' || userRole === 'manager' || userRole === 'team_lead') && (
+                  <button 
+                    className="icon-btn" 
+                    onClick={() => setTeamAdminPanelOpen(!teamAdminPanelOpen)}
+                    title="Team Admin Panel"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
                   </button>
                 )}
@@ -295,7 +467,11 @@ function App() {
               </div>
             ) : (
               messages.map((message, index) => (
-                <ChatMessage key={index} message={message} />
+                <ChatMessage 
+                  key={index} 
+                  message={message} 
+                  onButtonClick={handleButtonClick}
+                />
               ))
             )}
             {isLoading && (
@@ -333,6 +509,20 @@ function App() {
           apiUrl={API_BASE_URL}
           userId={currentUserId}
           token={userToken}
+          userRole={userRole}
+          userData={userData}
+          onRefresh={loadInitialData}
+        />
+
+        {/* Calendar Panel */}
+        <Calendar
+          isOpen={calendarOpen}
+          onClose={() => setCalendarOpen(false)}
+          apiUrl={API_BASE_URL}
+          userId={currentUserId}
+          token={userToken}
+          userData={userData}
+          onRefresh={loadInitialData}
         />
       </div>
 
@@ -353,6 +543,20 @@ function App() {
           onUpdateUserId={updateUserId}
           apiUrl={API_BASE_URL}
           token={userToken}
+          userRole={userRole}
+          userData={userData}
+        />
+      )}
+
+      {/* Team Admin Panel */}
+      {isAuthenticated && (
+        <TeamAdminPanel
+          isOpen={teamAdminPanelOpen}
+          onClose={() => setTeamAdminPanelOpen(false)}
+          apiUrl={API_BASE_URL}
+          userId={currentUserId}
+          token={userToken}
+          userRole={userRole}
         />
       )}
     </div>

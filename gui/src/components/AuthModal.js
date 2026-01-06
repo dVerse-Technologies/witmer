@@ -7,6 +7,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess, apiUrl }) => {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [teamCode, setTeamCode] = useState('');
+  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -18,7 +19,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess, apiUrl }) => {
     try {
       const endpoint = isSignUp ? '/auth/signup' : '/auth/signin';
       const body = isSignUp 
-        ? { email, password, name, team_code: teamCode }
+        ? { email, password, name, team_code: teamCode, role: role }
         : { email, password };
 
       const response = await fetch(`${apiUrl}${endpoint}`, {
@@ -90,16 +91,32 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess, apiUrl }) => {
             />
           </div>
           {isSignUp && (
-            <div className="form-group">
-              <label htmlFor="teamCode">Team Code (Optional)</label>
-              <input
-                type="text"
-                id="teamCode"
-                value={teamCode}
-                onChange={(e) => setTeamCode(e.target.value)}
-                placeholder="Enter team code to join"
-              />
-            </div>
+            <>
+              <div className="form-group">
+                <label htmlFor="role">Role</label>
+                <select
+                  id="role"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  required
+                >
+                  <option value="user">User</option>
+                  <option value="team_lead">Team Lead</option>
+                  <option value="manager">Manager</option>
+                  <option value="ceo">CEO</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="teamCode">Team Code (Optional)</label>
+                <input
+                  type="text"
+                  id="teamCode"
+                  value={teamCode}
+                  onChange={(e) => setTeamCode(e.target.value)}
+                  placeholder="Enter team code to join"
+                />
+              </div>
+            </>
           )}
           {error && <div className="error-message">{error}</div>}
           <button type="submit" className="btn-primary" disabled={loading}>
@@ -127,4 +144,5 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess, apiUrl }) => {
 };
 
 export default AuthModal;
+
 

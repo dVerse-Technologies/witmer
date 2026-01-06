@@ -42,3 +42,10 @@ If you get "Failed to fetch" error:
 4. Try accessing http://localhost:7005/docs in your browser to confirm the backend is running
 
 
+
+
+
+
+
+
+

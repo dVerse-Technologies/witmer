@@ -7,6 +7,83 @@
 	},
 	"item": [
 		{
+			"name": "Chat Conversation (With Context & Session)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"I'm feeling stressed about deadlines\",\n    \"user_id\": \"user1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/chat/conversation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"chat",
+						"conversation"
+					]
+				},
+				"description": "Comprehensive chatbot endpoint that returns:\n- Chatbot's response\n- Full conversation history (context)\n- User session information\n- User profile data\n\nThis is the main endpoint for chatbot conversations with full context."
+			},
+			"response": []
+		},
+		{
+			"name": "Chat Conversation (Authenticated)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer YOUR_TOKEN_HERE",
+						"description": "JWT token from signin endpoint"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"I'm feeling stressed about deadlines\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/chat/conversation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"chat",
+						"conversation"
+					]
+				},
+				"description": "Authenticated version - user_id is extracted from token. No need to provide user_id in body."
+			},
+			"response": []
+		},
+		{
 			"name": "Chat - Test Endpoint",
 			"request": {
 				"method": "POST",
@@ -77,6 +154,76 @@
 					]
 				},
 				"description": "Full chatbot endpoint with JSON body - returns detailed response"
+			},
+			"response": []
+		},
+		{
+			"name": "Auth - Sign Up",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"password123\",\n    \"name\": \"John Doe\",\n    \"role\": \"user\",\n    \"team_code\": null\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/auth/signup",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"auth",
+						"signup"
+					]
+				},
+				"description": "Create a new user account. Returns a JWT token that can be used for authenticated requests.\n\nRoles: user, team_lead, manager, ceo, admin"
+			},
+			"response": []
+		},
+		{
+			"name": "Auth - Sign In",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"password123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/auth/signin",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"auth",
+						"signin"
+					]
+				},
+				"description": "Sign in with email and password. Returns a JWT token for authenticated requests."
 			},
 			"response": []
 		},

@@ -157,6 +157,24 @@ class ExcelReader:
                     elif 'mind gym' in tools.lower() or 'mindgym' in tools.lower() or 'gym' in tools.lower():
                         intent_dict['suggested_link_type'] = 'mind_gym'
                 
+                # Check for activity link column (e.g., Activity URL, Activity Link, etc.)
+                activity_link_columns = ['Activity URL', 'Activity Link', 'Activity', 'Link', 'URL']
+                for col in activity_link_columns:
+                    if col in df.columns and pd.notna(row.get(col)):
+                        activity_url = str(row[col]).strip()
+                        if activity_url and activity_url.startswith('http'):
+                            intent_dict['activity_url'] = activity_url
+                            break
+                
+                # Check for intervention text column
+                intervention_columns = ['Intervention', 'Intervention Text', 'Intervention Response', 'Program Description']
+                for col in intervention_columns:
+                    if col in df.columns and pd.notna(row.get(col)):
+                        intervention_text = str(row[col]).strip()
+                        if intervention_text:
+                            intent_dict['intervention_text'] = intervention_text
+                            break
+                
                 # Set default suggested_link_type if not set
                 if 'suggested_link_type' not in intent_dict:
                     intent_dict['suggested_link_type'] = 'mind_gym'

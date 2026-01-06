@@ -759,3 +759,130 @@ class LanceDBStorage:
             df.loc[mask, "total_completions"] = df.loc[mask, "total_completions"].astype(int) + 1
             df.loc[mask, "current_streak"] = df.loc[mask, "current_streak"].astype(int) + 1
             self.db.create_table("habits", df, mode="overwrite")
+    
+    # Calendar Events Methods
+    def add_calendar_event(self, user_id: str, event_id: str, title: str, description: str, 
+                          start_time: str, end_time: str, frequency: str = "weekly", 
+                          google_calendar_id: Optional[str] = None):
+        """Add a calendar event."""
+        record = {
+            "user_id": user_id,
+            "event_id": event_id,
+            "title": title,
+            "description": description,
+            "start_time": start_time,
+            "end_time": end_time,
+            "frequency": frequency,
+            "google_calendar_id": google_calendar_id or "",
+            "created_at": datetime.now().isoformat(),
+            "updated_at": datetime.now().isoformat()
+        }
+        
+        self._ensure_table_exists("calendar_events", record)
+        
+        try:
+            table = self.db.open_table("calendar_events")
+            df = table.to_pandas()
+        except:
+            df = pd.DataFrame()
+        
+        new_df = pd.DataFrame([record])
+        if not df.empty:
+            df = pd.concat([df, new_df], ignore_index=True)
+            self.db.create_table("calendar_events", df, mode="overwrite")
+        else:
+            self.db.create_table("calendar_events", new_df, mode="overwrite")
+    
+    def get_calendar_events(self, user_id: str) -> List[Dict[str, Any]]:
+        """Get calendar events for a user."""
+        try:
+            table = self.db.open_table("calendar_events")
+            df = table.to_pandas()
+        except:
+            return []
+        
+        if df.empty:
+            return []
+        
+        df = df[df["user_id"] == user_id]
+        
+        events = []
+        for _, row in df.iterrows():
+            events.append({
+                "event_id": row["event_id"],
+                "title": row["title"],
+                "description": row["description"],
+                "start_time": row["start_time"],
+                "end_time": row["end_time"],
+                "frequency": row["frequency"],
+                "google_calendar_id": row["google_calendar_id"] if pd.notna(row["google_calendar_id"]) and row["google_calendar_id"] else None,
+                "created_at": row["created_at"]
+            })
+        
+        return events
+    
+    def update_calendar_event_google_id(self, user_id: str, event_id: str, google_calendar_id: str):
+        """Update Google Calendar ID for an event."""
+        try:
+            table = self.db.open_table("calendar_events")
+            df = table.to_pandas()
+        except:
+            return
+        
+        if df.empty:
+            return
+        
+        mask = (df["user_id"] == user_id) & (df["event_id"] == event_id)
+        if mask.any():
+            df.loc[mask, "google_calendar_id"] = google_calendar_id
+            df.loc[mask, "updated_at"] = datetime.now().isoformat()
+            self.db.create_table("calendar_events", df, mode="overwrite")
+    
+    # Google Calendar OAuth Methods
+    def save_google_credentials(self, user_id: str, credentials: Dict[str, Any]):
+        """Save Google OAuth credentials for a user."""
+        record = {
+            "user_id": user_id,
+            "credentials": json.dumps(credentials),
+            "updated_at": datetime.now().isoformat()
+        }
+        
+        self._ensure_table_exists("google_credentials", record)
+        
+        try:
+            table = self.db.open_table("google_credentials")
+            df = table.to_pandas()
+        except:
+            df = pd.DataFrame()
+        
+        # Remove existing entry for this user if exists
+        if not df.empty:
+            df = df[df["user_id"] != user_id]
+        
+        new_df = pd.DataFrame([record])
+        if not df.empty:
+            df = pd.concat([df, new_df], ignore_index=True)
+            self.db.create_table("google_credentials", df, mode="overwrite")
+        else:
+            self.db.create_table("google_credentials", new_df, mode="overwrite")
+    
+    def get_google_credentials(self, user_id: str) -> Optional[Dict[str, Any]]:
+        """Get Google OAuth credentials for a user."""
+        try:
+            table = self.db.open_table("google_credentials")
+            df = table.to_pandas()
+        except:
+            return None
+        
+        if df.empty:
+            return None
+        
+        df = df[df["user_id"] == user_id]
+        if df.empty:
+            return None
+        
+        row = df.iloc[0]
+        try:
+            return json.loads(row["credentials"])
+        except (json.JSONDecodeError, TypeError):
+            return None
